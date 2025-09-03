@@ -1,0 +1,5328 @@
+CCS PCM C Compiler, Version 5.115, 43599               15-Dec-23 12:12
+
+               Filename:   D:\PIC proj\b;ink_css\main.lst
+
+               ROM used:   1753 words (21%)
+                           Largest free fragment is 2048
+               RAM used:   88 (24%) at main() level
+                           104 (28%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  05
+0001:  MOVWF  0A
+0002:  GOTO   520
+0003:  NOP
+.................... #INCLUDE <16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+0004:  DATA D8,30
+0005:  DATA A0,1E
+0006:  DATA A0,12
+0007:  DATA 6C,32
+0008:  DATA 20,10
+0009:  DATA 20,00
+000A:  DATA D9,30
+000B:  DATA A0,1E
+000C:  DATA A0,12
+000D:  DATA 6C,32
+000E:  DATA 20,10
+000F:  DATA 20,00
+0010:  DATA DA,30
+0011:  DATA A0,1E
+0012:  DATA A0,12
+0013:  DATA 6C,32
+0014:  DATA 20,10
+0015:  DATA 20,00
+0016:  DATA D8,33
+0017:  DATA A0,1E
+0018:  DATA A0,12
+0019:  DATA 6C,32
+001A:  DATA 20,10
+001B:  DATA 20,00
+001C:  DATA D9,33
+001D:  DATA A0,1E
+001E:  DATA A0,12
+001F:  DATA 6C,32
+0020:  DATA 20,10
+0021:  DATA 20,00
+0022:  DATA DA,33
+0023:  DATA A0,1E
+0024:  DATA A0,12
+0025:  DATA 6C,32
+0026:  DATA 20,10
+0027:  DATA 20,00
+*
+017D:  MOVF   72,W
+017E:  XORWF  74,W
+017F:  ANDLW  80
+0180:  MOVWF  76
+0181:  BTFSS  72.7
+0182:  GOTO   188
+0183:  COMF   71,F
+0184:  COMF   72,F
+0185:  INCF   71,F
+0186:  BTFSC  03.2
+0187:  INCF   72,F
+0188:  BTFSS  74.7
+0189:  GOTO   18F
+018A:  COMF   73,F
+018B:  COMF   74,F
+018C:  INCF   73,F
+018D:  BTFSC  03.2
+018E:  INCF   74,F
+018F:  CLRF   78
+0190:  CLRF   79
+0191:  CLRF   77
+0192:  CLRF   7A
+0193:  MOVF   74,W
+0194:  BTFSS  03.2
+0195:  GOTO   199
+0196:  MOVF   73,W
+0197:  BTFSC  03.2
+0198:  GOTO   1B3
+0199:  MOVLW  10
+019A:  MOVWF  75
+019B:  BCF    03.0
+019C:  RLF    71,F
+019D:  RLF    72,F
+019E:  RLF    77,F
+019F:  RLF    7A,F
+01A0:  MOVF   74,W
+01A1:  SUBWF  7A,W
+01A2:  BTFSS  03.2
+01A3:  GOTO   1A6
+01A4:  MOVF   73,W
+01A5:  SUBWF  77,W
+01A6:  BTFSS  03.0
+01A7:  GOTO   1AF
+01A8:  MOVF   73,W
+01A9:  SUBWF  77,F
+01AA:  BTFSS  03.0
+01AB:  DECF   7A,F
+01AC:  MOVF   74,W
+01AD:  SUBWF  7A,F
+01AE:  BSF    03.0
+01AF:  RLF    78,F
+01B0:  RLF    79,F
+01B1:  DECFSZ 75,F
+01B2:  GOTO   19B
+01B3:  BTFSS  76.7
+01B4:  GOTO   1BA
+01B5:  COMF   78,F
+01B6:  COMF   79,F
+01B7:  INCF   78,F
+01B8:  BTFSC  03.2
+01B9:  INCF   79,F
+01BA:  BCF    0A.3
+01BB:  BCF    0A.4
+01BC:  GOTO   5CA (RETURN)
+01BD:  MOVLW  8E
+01BE:  MOVWF  77
+01BF:  MOVF   74,W
+01C0:  MOVWF  78
+01C1:  MOVF   73,W
+01C2:  MOVWF  79
+01C3:  CLRF   7A
+01C4:  BTFSS  74.7
+01C5:  GOTO   1CB
+01C6:  COMF   78,F
+01C7:  COMF   79,F
+01C8:  INCF   79,F
+01C9:  BTFSC  03.2
+01CA:  INCF   78,F
+01CB:  MOVF   78,F
+01CC:  BTFSS  03.2
+01CD:  GOTO   1D8
+01CE:  MOVF   79,W
+01CF:  MOVWF  78
+01D0:  CLRF   79
+01D1:  MOVLW  08
+01D2:  SUBWF  77,F
+01D3:  MOVF   78,F
+01D4:  BTFSS  03.2
+01D5:  GOTO   1D8
+01D6:  CLRF   77
+01D7:  GOTO   1E1
+01D8:  BCF    03.0
+01D9:  BTFSC  78.7
+01DA:  GOTO   1DF
+01DB:  RLF    79,F
+01DC:  RLF    78,F
+01DD:  DECF   77,F
+01DE:  GOTO   1D8
+01DF:  BTFSS  74.7
+01E0:  BCF    78.7
+01E1:  BCF    0A.3
+01E2:  BCF    0A.4
+01E3:  GOTO   5D3 (RETURN)
+01E4:  MOVLW  80
+01E5:  BTFSC  03.1
+01E6:  XORWF  7C,F
+01E7:  BSF    03.5
+01E8:  CLRF   22
+01E9:  CLRF   23
+01EA:  MOVF   74,W
+01EB:  MOVWF  21
+01EC:  MOVF   7C,W
+01ED:  XORWF  21,F
+01EE:  MOVF   73,W
+01EF:  BTFSC  03.2
+01F0:  GOTO   2D5
+01F1:  MOVWF  20
+01F2:  MOVWF  77
+01F3:  MOVF   7B,W
+01F4:  BTFSC  03.2
+01F5:  GOTO   2DE
+01F6:  SUBWF  20,F
+01F7:  BTFSC  03.2
+01F8:  GOTO   27A
+01F9:  BTFSS  03.0
+01FA:  GOTO   238
+01FB:  MOVF   7C,W
+01FC:  MOVWF  26
+01FD:  BSF    26.7
+01FE:  MOVF   7D,W
+01FF:  MOVWF  25
+0200:  MOVF   7E,W
+0201:  MOVWF  24
+0202:  CLRF   23
+0203:  BCF    03.0
+0204:  RRF    26,F
+0205:  RRF    25,F
+0206:  RRF    24,F
+0207:  RRF    23,F
+0208:  DECFSZ 20,F
+0209:  GOTO   202
+020A:  BTFSS  21.7
+020B:  GOTO   20F
+020C:  BSF    22.0
+020D:  GOTO   2F2
+020E:  BCF    22.0
+020F:  BCF    20.0
+0210:  BSF    22.4
+0211:  MOVLW  76
+0212:  MOVWF  04
+0213:  BCF    03.7
+0214:  GOTO   307
+0215:  BCF    22.4
+0216:  BTFSC  21.7
+0217:  GOTO   222
+0218:  BTFSS  20.0
+0219:  GOTO   22D
+021A:  RRF    26,F
+021B:  RRF    25,F
+021C:  RRF    24,F
+021D:  RRF    23,F
+021E:  INCF   77,F
+021F:  BTFSC  03.2
+0220:  GOTO   2ED
+0221:  GOTO   22D
+0222:  BTFSC  26.7
+0223:  GOTO   230
+0224:  BCF    03.0
+0225:  RLF    23,F
+0226:  RLF    24,F
+0227:  RLF    25,F
+0228:  RLF    26,F
+0229:  DECF   77,F
+022A:  BTFSC  03.2
+022B:  GOTO   2ED
+022C:  GOTO   222
+022D:  BSF    22.6
+022E:  GOTO   29A
+022F:  BCF    22.6
+0230:  MOVF   74,W
+0231:  MOVWF  21
+0232:  BTFSS  21.7
+0233:  GOTO   236
+0234:  BSF    26.7
+0235:  GOTO   2E6
+0236:  BCF    26.7
+0237:  GOTO   2E6
+0238:  MOVF   7B,W
+0239:  MOVWF  20
+023A:  MOVWF  77
+023B:  MOVF   73,W
+023C:  SUBWF  20,F
+023D:  MOVF   74,W
+023E:  MOVWF  26
+023F:  BSF    26.7
+0240:  MOVF   75,W
+0241:  MOVWF  25
+0242:  MOVF   76,W
+0243:  MOVWF  24
+0244:  CLRF   23
+0245:  BCF    03.0
+0246:  RRF    26,F
+0247:  RRF    25,F
+0248:  RRF    24,F
+0249:  RRF    23,F
+024A:  DECFSZ 20,F
+024B:  GOTO   244
+024C:  BTFSS  21.7
+024D:  GOTO   251
+024E:  BSF    22.1
+024F:  GOTO   2F2
+0250:  BCF    22.1
+0251:  BCF    20.0
+0252:  BSF    22.5
+0253:  MOVLW  7E
+0254:  MOVWF  04
+0255:  BCF    03.7
+0256:  GOTO   307
+0257:  BCF    22.5
+0258:  BTFSC  21.7
+0259:  GOTO   264
+025A:  BTFSS  20.0
+025B:  GOTO   26F
+025C:  RRF    26,F
+025D:  RRF    25,F
+025E:  RRF    24,F
+025F:  RRF    23,F
+0260:  INCF   77,F
+0261:  BTFSC  03.2
+0262:  GOTO   2ED
+0263:  GOTO   26F
+0264:  BTFSC  26.7
+0265:  GOTO   272
+0266:  BCF    03.0
+0267:  RLF    23,F
+0268:  RLF    24,F
+0269:  RLF    25,F
+026A:  RLF    26,F
+026B:  DECF   77,F
+026C:  BTFSC  03.2
+026D:  GOTO   2ED
+026E:  GOTO   264
+026F:  BSF    22.7
+0270:  GOTO   29A
+0271:  BCF    22.7
+0272:  MOVF   7C,W
+0273:  MOVWF  21
+0274:  BTFSS  21.7
+0275:  GOTO   278
+0276:  BSF    26.7
+0277:  GOTO   2E6
+0278:  BCF    26.7
+0279:  GOTO   2E6
+027A:  MOVF   7C,W
+027B:  MOVWF  26
+027C:  BSF    26.7
+027D:  MOVF   7D,W
+027E:  MOVWF  25
+027F:  MOVF   7E,W
+0280:  MOVWF  24
+0281:  BTFSS  21.7
+0282:  GOTO   287
+0283:  BCF    26.7
+0284:  BSF    22.2
+0285:  GOTO   2F2
+0286:  BCF    22.2
+0287:  CLRF   23
+0288:  BCF    20.0
+0289:  MOVLW  76
+028A:  MOVWF  04
+028B:  BCF    03.7
+028C:  GOTO   307
+028D:  BTFSC  21.7
+028E:  GOTO   2B0
+028F:  MOVF   74,W
+0290:  MOVWF  21
+0291:  BTFSS  20.0
+0292:  GOTO   29A
+0293:  RRF    26,F
+0294:  RRF    25,F
+0295:  RRF    24,F
+0296:  RRF    23,F
+0297:  INCF   77,F
+0298:  BTFSC  03.2
+0299:  GOTO   2ED
+029A:  BTFSS  23.7
+029B:  GOTO   2AB
+029C:  INCF   24,F
+029D:  BTFSS  03.2
+029E:  GOTO   2AB
+029F:  INCF   25,F
+02A0:  BTFSS  03.2
+02A1:  GOTO   2AB
+02A2:  INCF   26,F
+02A3:  BTFSS  03.2
+02A4:  GOTO   2AB
+02A5:  RRF    26,F
+02A6:  RRF    25,F
+02A7:  RRF    24,F
+02A8:  INCF   77,F
+02A9:  BTFSC  03.2
+02AA:  GOTO   2ED
+02AB:  BTFSC  22.6
+02AC:  GOTO   22F
+02AD:  BTFSC  22.7
+02AE:  GOTO   271
+02AF:  GOTO   2CF
+02B0:  MOVLW  80
+02B1:  XORWF  26,F
+02B2:  BTFSS  26.7
+02B3:  GOTO   2B8
+02B4:  GOTO   2F2
+02B5:  MOVF   7C,W
+02B6:  MOVWF  21
+02B7:  GOTO   2C5
+02B8:  MOVF   74,W
+02B9:  MOVWF  21
+02BA:  MOVF   26,F
+02BB:  BTFSS  03.2
+02BC:  GOTO   2C5
+02BD:  MOVF   25,F
+02BE:  BTFSS  03.2
+02BF:  GOTO   2C5
+02C0:  MOVF   24,F
+02C1:  BTFSS  03.2
+02C2:  GOTO   2C5
+02C3:  CLRF   77
+02C4:  GOTO   2E6
+02C5:  BTFSC  26.7
+02C6:  GOTO   2CF
+02C7:  BCF    03.0
+02C8:  RLF    23,F
+02C9:  RLF    24,F
+02CA:  RLF    25,F
+02CB:  RLF    26,F
+02CC:  DECFSZ 77,F
+02CD:  GOTO   2C5
+02CE:  GOTO   2ED
+02CF:  BTFSS  21.7
+02D0:  GOTO   2D3
+02D1:  BSF    26.7
+02D2:  GOTO   2E6
+02D3:  BCF    26.7
+02D4:  GOTO   2E6
+02D5:  MOVF   7B,W
+02D6:  MOVWF  77
+02D7:  MOVF   7C,W
+02D8:  MOVWF  26
+02D9:  MOVF   7D,W
+02DA:  MOVWF  25
+02DB:  MOVF   7E,W
+02DC:  MOVWF  24
+02DD:  GOTO   2E6
+02DE:  MOVF   73,W
+02DF:  MOVWF  77
+02E0:  MOVF   74,W
+02E1:  MOVWF  26
+02E2:  MOVF   75,W
+02E3:  MOVWF  25
+02E4:  MOVF   76,W
+02E5:  MOVWF  24
+02E6:  MOVF   26,W
+02E7:  MOVWF  78
+02E8:  MOVF   25,W
+02E9:  MOVWF  79
+02EA:  MOVF   24,W
+02EB:  MOVWF  7A
+02EC:  GOTO   325
+02ED:  CLRF   77
+02EE:  CLRF   78
+02EF:  CLRF   79
+02F0:  CLRF   7A
+02F1:  GOTO   325
+02F2:  CLRF   23
+02F3:  COMF   24,F
+02F4:  COMF   25,F
+02F5:  COMF   26,F
+02F6:  COMF   23,F
+02F7:  INCF   23,F
+02F8:  BTFSS  03.2
+02F9:  GOTO   300
+02FA:  INCF   24,F
+02FB:  BTFSS  03.2
+02FC:  GOTO   300
+02FD:  INCF   25,F
+02FE:  BTFSC  03.2
+02FF:  INCF   26,F
+0300:  BTFSC  22.0
+0301:  GOTO   20E
+0302:  BTFSC  22.1
+0303:  GOTO   250
+0304:  BTFSC  22.2
+0305:  GOTO   286
+0306:  GOTO   2B5
+0307:  MOVF   00,W
+0308:  ADDWF  24,F
+0309:  BTFSS  03.0
+030A:  GOTO   311
+030B:  INCF   25,F
+030C:  BTFSS  03.2
+030D:  GOTO   311
+030E:  INCF   26,F
+030F:  BTFSC  03.2
+0310:  BSF    20.0
+0311:  DECF   04,F
+0312:  MOVF   00,W
+0313:  ADDWF  25,F
+0314:  BTFSS  03.0
+0315:  GOTO   319
+0316:  INCF   26,F
+0317:  BTFSC  03.2
+0318:  BSF    20.0
+0319:  DECF   04,F
+031A:  MOVF   00,W
+031B:  BTFSS  00.7
+031C:  XORLW  80
+031D:  ADDWF  26,F
+031E:  BTFSC  03.0
+031F:  BSF    20.0
+0320:  BTFSC  22.4
+0321:  GOTO   215
+0322:  BTFSC  22.5
+0323:  GOTO   257
+0324:  GOTO   28D
+0325:  BCF    03.5
+0326:  BCF    0A.3
+0327:  BCF    0A.4
+0328:  GOTO   5E5 (RETURN)
+0329:  MOVLW  8E
+032A:  MOVWF  77
+032B:  MOVF   71,W
+032C:  SUBWF  77,F
+032D:  MOVF   72,W
+032E:  MOVWF  79
+032F:  MOVF   73,W
+0330:  MOVWF  78
+0331:  BSF    79.7
+0332:  MOVF   77,F
+0333:  BTFSC  03.2
+0334:  GOTO   340
+0335:  BCF    03.0
+0336:  MOVF   79,F
+0337:  BTFSS  03.2
+0338:  GOTO   33C
+0339:  MOVF   78,F
+033A:  BTFSC  03.2
+033B:  GOTO   340
+033C:  RRF    79,F
+033D:  RRF    78,F
+033E:  DECFSZ 77,F
+033F:  GOTO   335
+0340:  BTFSS  72.7
+0341:  GOTO   347
+0342:  COMF   78,F
+0343:  COMF   79,F
+0344:  INCF   78,F
+0345:  BTFSC  03.2
+0346:  INCF   79,F
+0347:  BCF    0A.3
+0348:  BCF    0A.4
+0349:  GOTO   5EE (RETURN)
+034A:  MOVF   0B,W
+034B:  MOVWF  72
+034C:  BCF    0B.7
+034D:  BSF    03.5
+034E:  BSF    03.6
+034F:  BSF    0C.7
+0350:  BSF    0C.0
+0351:  NOP
+0352:  NOP
+0353:  BTFSS  72.7
+0354:  GOTO   35A
+0355:  BCF    03.5
+0356:  BCF    03.6
+0357:  BSF    0B.7
+0358:  BSF    03.5
+0359:  BSF    03.6
+035A:  BTFSC  03.0
+035B:  GOTO   382
+035C:  BCF    03.5
+035D:  MOVF   0C,W
+035E:  ANDLW  7F
+035F:  MOVWF  72
+0360:  MOVF   0D,W
+0361:  MOVWF  73
+0362:  MOVF   0F,W
+0363:  MOVWF  74
+0364:  MOVF   72,W
+0365:  BCF    03.6
+0366:  BTFSS  0C.4
+0367:  GOTO   366
+0368:  MOVWF  19
+0369:  MOVF   73,W
+036A:  BSF    03.6
+036B:  MOVWF  0D
+036C:  MOVF   74,W
+036D:  MOVWF  0F
+036E:  BCF    03.6
+036F:  MOVF   0B,W
+0370:  MOVWF  75
+0371:  BCF    0B.7
+0372:  BSF    03.5
+0373:  BSF    03.6
+0374:  BSF    0C.7
+0375:  BSF    0C.0
+0376:  NOP
+0377:  NOP
+0378:  BTFSS  75.7
+0379:  GOTO   37F
+037A:  BCF    03.5
+037B:  BCF    03.6
+037C:  BSF    0B.7
+037D:  BSF    03.5
+037E:  BSF    03.6
+037F:  DECFSZ 71,F
+0380:  GOTO   382
+0381:  GOTO   39F
+0382:  BCF    03.5
+0383:  RLF    0C,W
+0384:  RLF    0E,W
+0385:  ANDLW  7F
+0386:  MOVWF  72
+0387:  MOVF   0D,W
+0388:  MOVWF  73
+0389:  MOVF   0F,W
+038A:  MOVWF  74
+038B:  MOVF   72,W
+038C:  BCF    03.6
+038D:  BTFSS  0C.4
+038E:  GOTO   38D
+038F:  MOVWF  19
+0390:  MOVF   73,W
+0391:  BSF    03.6
+0392:  MOVWF  0D
+0393:  MOVF   74,W
+0394:  MOVWF  0F
+0395:  INCF   0D,F
+0396:  BTFSC  03.2
+0397:  INCF   0F,F
+0398:  BCF    03.0
+0399:  DECFSZ 71,F
+039A:  GOTO   39C
+039B:  GOTO   39E
+039C:  BCF    03.6
+039D:  GOTO   34A
+039E:  BSF    03.5
+039F:  BCF    03.5
+03A0:  BCF    03.6
+03A1:  RETURN
+03A2:  BSF    03.5
+03A3:  CLRF   26
+03A4:  MOVF   04,W
+03A5:  MOVWF  25
+03A6:  BCF    26.0
+03A7:  BTFSC  03.7
+03A8:  BSF    26.0
+03A9:  BTFSS  72.7
+03AA:  GOTO   3B3
+03AB:  BSF    25.7
+03AC:  BTFSS  25.4
+03AD:  INCF   25,F
+03AE:  COMF   71,F
+03AF:  COMF   72,F
+03B0:  INCF   71,F
+03B1:  BTFSC  03.2
+03B2:  INCF   72,F
+03B3:  SWAPF  72,W
+03B4:  IORLW  F0
+03B5:  MOVWF  21
+03B6:  ADDWF  21,F
+03B7:  ADDLW  E2
+03B8:  MOVWF  22
+03B9:  ADDLW  32
+03BA:  MOVWF  24
+03BB:  MOVF   72,W
+03BC:  ANDLW  0F
+03BD:  ADDWF  22,F
+03BE:  ADDWF  22,F
+03BF:  ADDWF  24,F
+03C0:  ADDLW  E9
+03C1:  MOVWF  23
+03C2:  ADDWF  23,F
+03C3:  ADDWF  23,F
+03C4:  SWAPF  71,W
+03C5:  ANDLW  0F
+03C6:  ADDWF  23,F
+03C7:  ADDWF  24,F
+03C8:  RLF    23,F
+03C9:  RLF    24,F
+03CA:  COMF   24,F
+03CB:  RLF    24,F
+03CC:  MOVF   71,W
+03CD:  ANDLW  0F
+03CE:  ADDWF  24,F
+03CF:  RLF    21,F
+03D0:  MOVLW  07
+03D1:  MOVWF  20
+03D2:  MOVLW  0A
+03D3:  ADDWF  24,F
+03D4:  DECF   23,F
+03D5:  BTFSS  03.0
+03D6:  GOTO   3D3
+03D7:  ADDWF  23,F
+03D8:  DECF   22,F
+03D9:  BTFSS  03.0
+03DA:  GOTO   3D7
+03DB:  ADDWF  22,F
+03DC:  DECF   21,F
+03DD:  BTFSS  03.0
+03DE:  GOTO   3DB
+03DF:  ADDWF  21,F
+03E0:  DECF   20,F
+03E1:  BTFSS  03.0
+03E2:  GOTO   3DF
+03E3:  MOVLW  A0
+03E4:  MOVWF  04
+03E5:  BCF    03.7
+03E6:  MOVLW  07
+03E7:  ANDWF  25,W
+03E8:  BCF    25.6
+03E9:  DECF   04,F
+03EA:  ANDWF  25,W
+03EB:  BTFSS  03.2
+03EC:  GOTO   3F4
+03ED:  BTFSC  25.4
+03EE:  INCF   04,F
+03EF:  BTFSC  25.4
+03F0:  GOTO   3F4
+03F1:  MOVLW  20
+03F2:  MOVWF  77
+03F3:  GOTO   411
+03F4:  ADDWF  04,F
+03F5:  MOVLW  A4
+03F6:  SUBWF  04,W
+03F7:  BTFSC  03.2
+03F8:  BSF    25.6
+03F9:  MOVF   00,W
+03FA:  MOVWF  77
+03FB:  BTFSS  03.2
+03FC:  GOTO   405
+03FD:  BTFSC  25.6
+03FE:  GOTO   405
+03FF:  BTFSC  25.4
+0400:  GOTO   417
+0401:  BTFSC  25.3
+0402:  GOTO   405
+0403:  MOVLW  20
+0404:  GOTO   410
+0405:  BTFSS  25.7
+0406:  GOTO   40D
+0407:  MOVLW  2D
+0408:  MOVWF  77
+0409:  DECF   04,F
+040A:  BCF    25.6
+040B:  BCF    25.7
+040C:  GOTO   411
+040D:  BSF    25.3
+040E:  BCF    25.4
+040F:  MOVLW  30
+0410:  ADDWF  77,F
+0411:  MOVF   77,W
+0412:  BCF    03.5
+0413:  BTFSS  0C.4
+0414:  GOTO   413
+0415:  MOVWF  19
+0416:  BSF    03.5
+0417:  INCF   04,F
+0418:  BTFSS  25.6
+0419:  GOTO   3F5
+041A:  BCF    03.5
+041B:  RETURN
+041C:  MOVF   3F,W
+041D:  MOVWF  04
+041E:  BCF    03.7
+041F:  BTFSC  40.0
+0420:  BSF    03.7
+0421:  BSF    03.5
+0422:  MOVF   27,W
+0423:  MOVWF  00
+0424:  INCF   04,F
+0425:  CLRF   00
+0426:  BCF    03.5
+0427:  INCF   3F,F
+0428:  BTFSC  03.2
+0429:  INCF   40,F
+042A:  RETURN
+042B:  MOVF   0B,W
+042C:  MOVWF  72
+042D:  BCF    0B.7
+042E:  BSF    03.5
+042F:  BSF    03.6
+0430:  BSF    0C.7
+0431:  BSF    0C.0
+0432:  NOP
+0433:  NOP
+0434:  BTFSS  72.7
+0435:  GOTO   43B
+0436:  BCF    03.5
+0437:  BCF    03.6
+0438:  BSF    0B.7
+0439:  BSF    03.5
+043A:  BSF    03.6
+043B:  BTFSC  03.0
+043C:  GOTO   464
+043D:  BCF    03.5
+043E:  MOVF   0C,W
+043F:  ANDLW  7F
+0440:  MOVWF  72
+0441:  MOVF   0D,W
+0442:  MOVWF  73
+0443:  MOVF   0F,W
+0444:  MOVWF  74
+0445:  MOVF   72,W
+0446:  BSF    03.5
+0447:  BCF    03.6
+0448:  MOVWF  27
+0449:  BCF    03.5
+044A:  CALL   41C
+044B:  MOVF   73,W
+044C:  BSF    03.6
+044D:  MOVWF  0D
+044E:  MOVF   74,W
+044F:  MOVWF  0F
+0450:  BCF    03.6
+0451:  MOVF   0B,W
+0452:  MOVWF  75
+0453:  BCF    0B.7
+0454:  BSF    03.5
+0455:  BSF    03.6
+0456:  BSF    0C.7
+0457:  BSF    0C.0
+0458:  NOP
+0459:  NOP
+045A:  BTFSS  75.7
+045B:  GOTO   461
+045C:  BCF    03.5
+045D:  BCF    03.6
+045E:  BSF    0B.7
+045F:  BSF    03.5
+0460:  BSF    03.6
+0461:  DECFSZ 71,F
+0462:  GOTO   464
+0463:  GOTO   482
+0464:  BCF    03.5
+0465:  RLF    0C,W
+0466:  RLF    0E,W
+0467:  ANDLW  7F
+0468:  MOVWF  72
+0469:  MOVF   0D,W
+046A:  MOVWF  73
+046B:  MOVF   0F,W
+046C:  MOVWF  74
+046D:  MOVF   72,W
+046E:  BSF    03.5
+046F:  BCF    03.6
+0470:  MOVWF  27
+0471:  BCF    03.5
+0472:  CALL   41C
+0473:  MOVF   73,W
+0474:  BSF    03.6
+0475:  MOVWF  0D
+0476:  MOVF   74,W
+0477:  MOVWF  0F
+0478:  INCF   0D,F
+0479:  BTFSC  03.2
+047A:  INCF   0F,F
+047B:  BCF    03.0
+047C:  DECFSZ 71,F
+047D:  GOTO   47F
+047E:  GOTO   481
+047F:  BCF    03.6
+0480:  GOTO   42B
+0481:  BSF    03.5
+0482:  BCF    03.5
+0483:  BCF    03.6
+0484:  RETURN
+0485:  BSF    03.5
+0486:  CLRF   26
+0487:  MOVF   04,W
+0488:  MOVWF  25
+0489:  BCF    26.0
+048A:  BTFSC  03.7
+048B:  BSF    26.0
+048C:  BTFSS  72.7
+048D:  GOTO   496
+048E:  BSF    25.7
+048F:  BTFSS  25.4
+0490:  INCF   25,F
+0491:  COMF   71,F
+0492:  COMF   72,F
+0493:  INCF   71,F
+0494:  BTFSC  03.2
+0495:  INCF   72,F
+0496:  SWAPF  72,W
+0497:  IORLW  F0
+0498:  MOVWF  21
+0499:  ADDWF  21,F
+049A:  ADDLW  E2
+049B:  MOVWF  22
+049C:  ADDLW  32
+049D:  MOVWF  24
+049E:  MOVF   72,W
+049F:  ANDLW  0F
+04A0:  ADDWF  22,F
+04A1:  ADDWF  22,F
+04A2:  ADDWF  24,F
+04A3:  ADDLW  E9
+04A4:  MOVWF  23
+04A5:  ADDWF  23,F
+04A6:  ADDWF  23,F
+04A7:  SWAPF  71,W
+04A8:  ANDLW  0F
+04A9:  ADDWF  23,F
+04AA:  ADDWF  24,F
+04AB:  RLF    23,F
+04AC:  RLF    24,F
+04AD:  COMF   24,F
+04AE:  RLF    24,F
+04AF:  MOVF   71,W
+04B0:  ANDLW  0F
+04B1:  ADDWF  24,F
+04B2:  RLF    21,F
+04B3:  MOVLW  07
+04B4:  MOVWF  20
+04B5:  MOVLW  0A
+04B6:  ADDWF  24,F
+04B7:  DECF   23,F
+04B8:  BTFSS  03.0
+04B9:  GOTO   4B6
+04BA:  ADDWF  23,F
+04BB:  DECF   22,F
+04BC:  BTFSS  03.0
+04BD:  GOTO   4BA
+04BE:  ADDWF  22,F
+04BF:  DECF   21,F
+04C0:  BTFSS  03.0
+04C1:  GOTO   4BE
+04C2:  ADDWF  21,F
+04C3:  DECF   20,F
+04C4:  BTFSS  03.0
+04C5:  GOTO   4C2
+04C6:  MOVLW  A0
+04C7:  MOVWF  04
+04C8:  BCF    03.7
+04C9:  MOVLW  07
+04CA:  ANDWF  25,W
+04CB:  BCF    25.6
+04CC:  DECF   04,F
+04CD:  ANDWF  25,W
+04CE:  BTFSS  03.2
+04CF:  GOTO   4D7
+04D0:  BTFSC  25.4
+04D1:  INCF   04,F
+04D2:  BTFSC  25.4
+04D3:  GOTO   4D7
+04D4:  MOVLW  20
+04D5:  MOVWF  77
+04D6:  GOTO   4F4
+04D7:  ADDWF  04,F
+04D8:  MOVLW  A4
+04D9:  SUBWF  04,W
+04DA:  BTFSC  03.2
+04DB:  BSF    25.6
+04DC:  MOVF   00,W
+04DD:  MOVWF  77
+04DE:  BTFSS  03.2
+04DF:  GOTO   4E8
+04E0:  BTFSC  25.6
+04E1:  GOTO   4E8
+04E2:  BTFSC  25.4
+04E3:  GOTO   504
+04E4:  BTFSC  25.3
+04E5:  GOTO   4E8
+04E6:  MOVLW  20
+04E7:  GOTO   4F3
+04E8:  BTFSS  25.7
+04E9:  GOTO   4F0
+04EA:  MOVLW  2D
+04EB:  MOVWF  77
+04EC:  DECF   04,F
+04ED:  BCF    25.6
+04EE:  BCF    25.7
+04EF:  GOTO   4F4
+04F0:  BSF    25.3
+04F1:  BCF    25.4
+04F2:  MOVLW  30
+04F3:  ADDWF  77,F
+04F4:  CLRF   72
+04F5:  MOVF   04,W
+04F6:  MOVWF  71
+04F7:  BCF    72.0
+04F8:  BTFSC  03.7
+04F9:  BSF    72.0
+04FA:  MOVF   77,W
+04FB:  MOVWF  27
+04FC:  BCF    03.5
+04FD:  CALL   41C
+04FE:  MOVF   71,W
+04FF:  MOVWF  04
+0500:  BCF    03.7
+0501:  BTFSC  72.0
+0502:  BSF    03.7
+0503:  BSF    03.5
+0504:  INCF   04,F
+0505:  BTFSS  25.6
+0506:  GOTO   4D8
+0507:  BCF    03.5
+0508:  RETURN
+0509:  MOVF   00,F
+050A:  BTFSC  03.2
+050B:  GOTO   51F
+050C:  CLRF   72
+050D:  MOVF   04,W
+050E:  MOVWF  71
+050F:  BCF    72.0
+0510:  BTFSC  03.7
+0511:  BSF    72.0
+0512:  MOVF   00,W
+0513:  BTFSS  0C.4
+0514:  GOTO   513
+0515:  MOVWF  19
+0516:  MOVF   71,W
+0517:  MOVWF  04
+0518:  BCF    03.7
+0519:  BTFSC  72.0
+051A:  BSF    03.7
+051B:  INCF   04,F
+051C:  BTFSC  03.2
+051D:  INCF   05,F
+051E:  GOTO   509
+051F:  RETURN
+.................... 
+.................... #list
+.................... 
+.................... #INCLUDE <string.h>
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996,2008 Custom Computer Services            ////
+.................... //// This source code may only be used by licensed users of the CCS C   ////
+.................... //// compiler.  This source code may only be distributed to other       ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction  ////
+.................... //// or distribution is permitted without written permission.           ////
+.................... //// Derivative programs created using this software in object code     ////
+.................... //// form are not restricted in any way.                                ////
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... 
+.................... #ifndef _STRING
+.................... #define _STRING
+.................... #include <stddef.h>
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... 
+.................... #ifndef _STDDEF
+.................... 
+.................... #define _STDDEF
+.................... 
+.................... #if sizeof(unsigned int8 *)==1
+.................... #define ptrdiff_t unsigned int8
+.................... #else
+.................... #define ptrdiff_t unsigned int16
+.................... #endif
+.................... 
+.................... #if defined(__PCB__) || defined(__PCM__)
+.................... #define size_t unsigned int8
+.................... #else
+.................... #define size_t unsigned int16
+.................... #endif
+.................... #define wchar_t unsigned char
+.................... #define NULL 0
+.................... 
+.................... #define offsetof(s,f) (offsetofbit(s,f)/8)
+.................... 
+.................... #endif
+.................... 
+.................... #include <ctype.h>
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services            ////
+.................... //// This source code may only be used by licensed users of the CCS C   ////
+.................... //// compiler.  This source code may only be distributed to other       ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction  ////
+.................... //// or distribution is permitted without written permission.           ////
+.................... //// Derivative programs created using this software in object code     ////
+.................... //// form are not restricted in any way.                                ////
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... 
+.................... #ifndef _CTYPE
+.................... #define _CTYPE
+.................... 
+.................... #define islower(x)  isamong(x,"abcdefghijklmnopqrstuvwxyz")
+.................... #define isupper(x)  isamong(x,"ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+.................... #define isalnum(x)  isamong(x,"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
+.................... #define isalpha(x)  isamong(x,"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
+.................... #define isdigit(x)  isamong(x,"0123456789")
+.................... #define isspace(x)  ((x)==' ')
+.................... #define isxdigit(x) isamong(x,"0123456789ABCDEFabcdef")
+.................... #define iscntrl(x)  ((x)<' ')
+.................... #define isprint(x)  ((x)>=' ')
+.................... #define isgraph(x)  ((x)>' ')
+.................... #define ispunct(x)  (((x)>' ')&&!isalnum(x))
+.................... 
+.................... #endif
+.................... 
+.................... 
+.................... 
+.................... 
+.................... 
+.................... //////////////////////////////////////////////
+.................... //// Uncomment the following define to    ////
+.................... //// allow some functions to use a        ////
+.................... //// quicker algorithm, but use more ROM  ////
+.................... ////                                      ////
+.................... //// #define FASTER_BUT_MORE_ROM          ////
+.................... //////////////////////////////////////////////
+.................... 
+.................... 
+.................... 
+.................... /*Copying functions*/
+.................... /* standard template:
+....................    void *memmove(void *s1, void *s2, size_t n).
+....................    Copies max of n characters safely (not following ending '\0')
+....................    from s2 in s1; if s2 has less than n characters, appends 0 */
+.................... 
+.................... unsigned char *memmove(void *s1,void *s2,size_t n)
+.................... {
+....................    unsigned char *sc1;
+....................    unsigned char *sc2;
+....................    sc1=s1;
+....................    sc2=s2;
+....................    if(sc2<sc1 && sc1 <sc2 +n)
+....................       for(sc1+=n,sc2+=n;0<n;--n)
+....................          *--sc1=*--sc2;
+....................    else
+....................       for(;0<n;--n)
+....................          *sc1++=*sc2++;
+....................   return s1;
+....................   }
+.................... 
+.................... /* Standard template: char *strcpy(char *s1, const char *s2)
+....................    copies the string s2 including the null character to s1.
+....................    This is a compiler built in to handle the different address
+....................    spaces */
+.................... 
+.................... #define strcopy strcpy
+.................... 
+.................... /* standard template:
+....................    char *strncpy(char *s1, const char *s2, size_t n).
+....................    Copies max of n characters (not following ending '\0')
+....................    from s2 in s1; if s2 has less than n characters, appends 0 */
+.................... 
+.................... char *strncpy(char *s1, char *s2, size_t n)
+.................... {
+....................   char *s;
+.................... 
+....................   for (s = s1; n > 0 && *s2 != '\0'; n--)
+....................      *s++ = *s2++;
+....................   for (; n > 0; n--)
+....................      *s++ = '\0';
+.................... 
+....................   return(s1);
+.................... }
+.................... /***********************************************************/
+.................... 
+.................... /*concatenation functions*/
+.................... /* standard template: char *strcat(char *s1, const char *s2)
+.................... appends s2 to s1*/
+.................... 
+.................... char *strcat(char *s1, char *s2)
+.................... {
+....................    unsigned char *s;
+.................... 
+....................    for (s = s1; *s != '\0'; ++s);
+....................    while(*s2 != '\0')
+....................    {
+....................       *s = *s2;
+....................       ++s;
+....................       ++s2;
+....................    }
+.................... 
+....................    *s = '\0';
+....................    return(s1);
+.................... }
+.................... /* standard template: char *strncat(char *s1, char *s2,size_t n)
+.................... appends not more than n characters from s2 to s1*/
+.................... 
+.................... char *strncat(char *s1, char *s2, size_t n)
+.................... {
+....................    char *s;
+.................... 
+....................    for (s = s1; *s != '\0'; ++s);
+....................    while(*s2 != '\0' && 0<n)
+....................    {
+....................       *s = *s2;
+....................       ++s;
+....................       ++s2;
+....................       --n;
+....................    }
+.................... 
+....................    *s = '\0';
+....................    return(s1);
+.................... }
+.................... 
+.................... /***********************************************************/
+.................... 
+.................... 
+.................... /*comparison functions*/
+.................... /* standard template: signed int memcmp(void *s1, void *s2).
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */
+.................... 
+.................... signed int memcmp(void * s1,void *s2,size_t n)
+.................... {
+.................... unsigned char *su1, *su2;
+.................... for(su1=s1, su2=s2; 0<n; ++su1, ++su2, --n)
+.................... {
+....................    if(*su1!=*su2)
+....................       return ((*su1<*su2)?-1:1);
+.................... }
+.................... return 0;
+.................... }
+.................... 
+.................... /* standard template: int strcmp(const char *s1, const char *s2).
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */
+.................... 
+.................... signed int strcmp(char *s1, char *s2)
+.................... {
+....................    for (; *s1 == *s2; s1++, s2++)
+....................       if (*s1 == '\0')
+....................          return(0);
+....................    return((*s1 < *s2) ? -1: 1);
+.................... }
+.................... /* standard template: int strcoll(const char *s1, const char *s2).
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */
+.................... 
+.................... signed int strcoll(char *s1, char *s2)
+.................... {
+....................    for (; *s1 == *s2; s1++, s2++)
+....................       if (*s1 == '\0')
+....................          return(0);
+....................    return((*s1 < *s2) ? -1: 1);
+.................... }
+.................... 
+.................... /* standard template:
+....................    int strncmp(const char *s1, const char *s2, size_t n).
+....................    Compares max of n characters (not following 0) from s1 to s2;
+....................    returns same as strcmp */
+.................... 
+.................... signed int strncmp(char *s1, char *s2, size_t n)
+.................... {
+....................    for (; n > 0; s1++, s2++, n--)
+....................       if (*s1 != *s2)
+....................          return((*s1 <*s2) ? -1: 1);
+....................       else if (*s1 == '\0')
+....................          return(0);
+....................    return(0);
+.................... }
+.................... /* standard template:
+....................    int strxfrm(const char *s1, const char *s2, size_t n).
+....................    transforms maximum of n characters from s2 and places them into s1, returns number of chars written ot s1.
+....................    if s1 is NULL and n is 0, then it returns the length of s2.*/
+.................... size_t strxfrm(char *s1, char *s2, size_t n)
+.................... {
+....................    char c;
+....................    size_t n1;
+....................    
+....................    if (!s1 && !n)
+....................       n = -1; //find length
+.................... 
+....................    n1 = 0;
+....................    
+....................    for (; n1 < n; n1++)
+....................    {
+....................       c = *s2++;
+....................       if (!c)
+....................          break;
+....................       if (s1)
+....................          *s1++ = c;
+....................    }
+.................... 
+....................   return(n1);
+.................... }
+.................... 
+.................... 
+.................... 
+.................... 
+.................... 
+.................... /***********************************************************/
+.................... /*Search functions*/
+.................... /* standard template: void *memchr(const char *s, int c).
+....................    Finds first occurrence of c in n characters of s */
+.................... 
+.................... char *memchr(void *s,unsigned int8 c,size_t n)
+.................... {
+....................    char uc;
+....................    char *su;
+....................    uc=c;
+....................    for(su=s;0<n;++su,--n)
+....................       if(*su==uc)
+....................       return su;
+....................    return NULL;
+.................... }
+.................... 
+.................... /* standard template: char *strchr(const char *s, int c).
+....................    Finds first occurrence of c in s */
+.................... 
+.................... char *strchr(char *s, char c)
+.................... {
+....................    for (; *s != c; s++)
+....................       if (*s == '\0')
+....................          return(0);
+....................    return(s);
+.................... }
+.................... /* standard template:
+....................    size_t strcspn(const char *s1, const char *s2).
+....................    Computes length of max initial segment of s1 that
+....................    consists entirely of characters NOT from s2*/
+.................... 
+.................... size_t strcspn(char *s1, char *s2)
+.................... {
+....................    char *sc1, *sc2;
+.................... 
+....................    for (sc1 = s1; *sc1 != 0; sc1++)
+....................       for (sc2 = s2; *sc2 != 0; sc2++)
+....................          if (*sc1 == *sc2)
+....................             return(sc1 - s1);
+....................    return(sc1 - s1);
+.................... }
+.................... /* standard template:
+....................    char *strpbrk(const char *s1, const char *s2).
+....................    Locates first occurence of any character from s2 in s1;
+....................    returns s1 if s2 is empty string */
+.................... 
+.................... char *strpbrk(char *s1, char *s2)
+.................... {
+....................    char *sc1, *sc2;
+.................... 
+....................    for (sc1 = s1; *sc1 != 0; sc1++)
+....................       for (sc2 = s2; *sc2 != 0; sc2++)
+....................          if (*sc1 == *sc2)
+....................             return(sc1);
+....................    return(0);
+.................... }
+.................... 
+.................... 
+.................... /* standard template: char *strrchr(const char *s, int c).
+....................    Finds last occurrence of c in s */
+.................... 
+.................... char *strrchr(char *s, char c)
+.................... {
+....................    char *p;
+.................... 
+....................    for (p = 0; ; s++)
+....................    {
+....................       if (*s == c)
+....................          p = s;
+....................       if (*s == '\0')
+....................          return(p);
+....................    }
+.................... }
+.................... /* computes length of max initial segment of s1 consisting
+....................    entirely of characters from s2 */
+.................... 
+.................... size_t strspn(char *s1, char *s2)
+.................... {
+....................    char *sc1, *sc2;
+.................... 
+....................    for (sc1 = s1; *sc1 != 0; sc1++)
+....................       for (sc2 = s2; ; sc2++)
+....................     if (*sc2 == '\0')
+....................        return(sc1 - s1);
+....................          else if (*sc1 == *sc2)
+....................             break;
+....................    return(sc1 - s1);
+.................... }
+.................... /* standard template:
+....................    char *strstr(const char *s1, const char *s2);
+....................    Locates first occurence of character sequence s2 in s1;
+....................    returns 0 if s2 is empty string
+.................... 
+....................    Uncomment #define FASTER_BUT_MORE_ROM at the top of the
+....................    file to use the faster algorithm */
+.................... char *strstr(char *s1, char *s2)
+.................... {
+....................    char *s, *t;
+.................... 
+....................    #ifdef FASTER_BUT_MORE_ROM
+....................    if (*s2 == '\0')
+....................          return(s1);
+....................    #endif
+.................... 
+....................    while (*s1)
+....................    {
+....................       for(s = s1, t = s2; *t && (*s == *t); ++s, ++t);
+.................... 
+....................       if (*t == '\0')
+....................          return s1;
+....................       ++s1;
+....................       #ifdef FASTER_BUT_MORE_ROM
+....................          while(*s1 != '\0' && *s1 != *s2)
+....................             ++s1;
+....................       #endif
+....................    }
+....................    return 0;
+.................... }
+.................... 
+.................... /* standard template: size_t strlen(const char *s).
+....................    Computes length of s1 (preceding terminating 0) */
+.................... 
+.................... size_t strlen(char *s)
+.................... {
+....................    char *sc;
+.................... 
+....................    for (sc = s; *sc != 0; sc++);
+....................    return(sc - s);
+.................... }
+.................... 
+.................... /* standard template: char *strtok(char *s1, const char *s2).
+.................... 
+....................    Finds next token in s1 delimited by a character from separator
+....................    string s2 (which can be different from call to call).  First call
+....................    starts at beginning of s1 searching for first character NOT
+....................    contained in s2; returns 0 if none is found.
+....................    If one is found, it is the start of first token (return value).
+....................    Function then searches from there for a character contained in s2.
+....................    If none is found, current token extends to end of s1, and subsequent
+....................    searches for a token will return 0.  If one is found, it is
+....................    overwritten by '\0', which terminates current token.  Function saves
+....................    pointer to following character from which next search will start.
+....................    Each subsequent call, with 0 as first argument, starts searching
+....................    from saved pointer */
+.................... 
+.................... char *strtok(char *s1, char *s2)
+.................... {
+....................    char *beg, *end;
+....................    static char *save;
+*
+0552:  BCF    03.6
+0553:  CLRF   20
+0554:  CLRF   21
+.................... 
+....................    beg = (s1)? s1: save;
+....................    beg += strspn(beg, s2);
+....................    if (*beg == '\0')
+....................       return(0);
+....................       
+....................    end = strpbrk(beg, s2);
+....................    if (end != '\0')
+....................    {
+....................       *end = '\0';
+....................       end++;
+....................       save = end;
+....................    }
+....................    else
+....................       save = beg + strlen(beg);
+....................    
+....................    return(beg);
+.................... }
+.................... 
+.................... /*****************************************************************/
+.................... /*Miscellaneous functions*/
+.................... /* standard template
+.................... maps error number in errnum to an error message string
+.................... Returns: Pointer to string
+.................... */
+.................... #ifdef _ERRNO
+.................... char * strerror(unsigned int8 errnum)
+.................... {
+.................... static unsigned char s[13];
+.................... switch( errnum)
+.................... {
+.................... case 0:
+....................    strcpy(s,"no errors");
+....................    return s;
+.................... case EDOM :
+....................    strcpy(s,"domain error");
+....................    return s;
+.................... case ERANGE:
+....................    strcpy(s,"range error");
+....................    return s;
+.................... }
+.................... }
+.................... #ENDIF
+.................... 
+.................... /* standard template: size_t stricmp(const char *s1, const char *s2).
+....................    Compares s1 to s2 ignoring case (upper vs. lower) */
+.................... 
+.................... signed int stricmp(char *s1, char *s2)
+.................... {
+....................  for(; *s1==*s2||(isalpha(*s1)&&isalpha(*s2)&&((char)*s1==(char)*s2+(char)32||(char)*s2==(char)*s1+(char)32));
+....................     s1++, s2++)
+....................     if (*s1 == '\0')
+....................        return(0);
+....................  return((*s1 < *s2) ? -1: 1);
+.................... }
+.................... 
+.................... 
+.................... /* standard template: char *strlwr(char *s).
+....................    Replaces uppercase letters by lowercase;
+....................    returns pointer to new string s */
+.................... 
+.................... char *strlwr(char *s)
+.................... {
+....................    char *p;
+.................... 
+....................    for (p = s; *p != '\0'; p++)
+....................       if (*p >= 'A' && *p <='Z')
+....................          *p += 'a' - 'A';
+....................    return(s);
+.................... }
+.................... 
+.................... /* standard template: char *strupr(char *s).
+....................    Replaces lowercase letters by upercase;
+....................    returns pointer to new string s */
+.................... 
+.................... char *strupr(char *s)
+.................... {
+....................    char *p;
+.................... 
+....................    for (p = s; *p != '\0'; p++)
+....................       if (*p >= 'a' && *p <='z')
+....................          *p -= 'a' - 'A';
+....................    return(s);
+.................... }
+.................... 
+.................... 
+.................... /************************************************************/
+.................... 
+.................... 
+.................... #endif
+.................... 
+.................... #INCLUDE <math.h>
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996,2011 Custom Computer Services            ////
+.................... //// This source code may only be used by licensed users of the CCS C   ////
+.................... //// compiler.  This source code may only be distributed to other       ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction  ////
+.................... //// or distribution is permitted without written permission.           ////
+.................... //// Derivative programs created using this software in object code     ////
+.................... //// form are not restricted in any way.                                ////
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... ////                                                                    ////
+.................... //// History:                                                           ////
+.................... ////  * 9/20/2001 :  Improvments are made to sin/cos code.              ////
+.................... ////                 The code now is small, much faster,                ////
+.................... ////                 and more accurate.                                 ////
+.................... ////  * 2/21/2007 :  Compiler handles & operator differently and does   ////
+.................... ////                 not return generic (int8 *) so type cast is done   ////
+.................... ////  * 6/19/2010 :  Divisions by constants converted to multiplication ////
+.................... ////                 by its inverse to improve computation speed        ////
+.................... ////  * 1/21/2011 :  Constants used for double precision math updated   ////
+.................... ////                 Updated routines include 64 bit versions of cos,   ////
+.................... ////                 asin,atan,exp,log and dependant functions          ////
+.................... ////  * 1/31/2011 :  Optimized current 32-bit float routines for cos    ////
+.................... ////                 and log function                                   ////
+.................... ////  * 6/13/2011 :  Fixed PCD overload CEIL_FLOOR functions for values ////
+.................... ////                 greater then 10000000 and less then -10000000      ////
+.................... ////                                                                    ////
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... 
+.................... #ifndef MATH_H
+.................... #define MATH_H
+.................... 
+.................... #ifdef PI
+.................... #undef  PI
+.................... #endif
+.................... #define PI     3.1415926535897932
+.................... 
+.................... 
+.................... #define SQRT2  1.4142135623730950
+.................... 
+.................... //float const ps[4] = {5.9304945, 21.125224, 8.9403076, 0.29730279};
+.................... //float const qs[4] = {1.0000000, 15.035723, 17.764134, 2.4934718};
+.................... 
+.................... ///////////////////////////// Round Functions //////////////////////////////
+.................... 
+.................... float32 CEIL_FLOOR(float32 x, unsigned int8 n)
+.................... {
+....................    float32 y, res;
+....................    unsigned int16 l;
+....................    int1 s;
+.................... 
+....................    s = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       y = -y;
+....................    }
+.................... 
+....................    if (y <= 32768.0)
+....................       res = (float32)(unsigned int16)y;
+.................... 
+....................  else if (y < 10000000.0)
+....................    { 
+....................       l = (unsigned int16)(y*0.000030517578125);
+....................       y = 32768.0*(y*0.000030517578125 - (float32)l);
+....................       res = 32768.0*(float32)l;
+....................       res += (float32)(unsigned int16)y;
+....................    }
+.................... 
+....................  else
+....................   res = y;
+.................... 
+....................  y = y - (float32)(unsigned int16)y;
+.................... 
+....................  if (s)
+....................   res = -res;
+.................... 
+....................  if (y != 0)
+....................  {
+....................   if (s == 1 && n == 0)
+....................    res -= 1.0;
+.................... 
+....................   if (s == 0 && n == 1)
+....................    res += 1.0;
+....................  }
+....................  if (x == 0)
+....................     res = 0;
+.................... 
+....................  return (res);
+.................... }
+.................... 
+.................... // Overloaded Functions to take care for new Data types in PCD
+.................... // Overloaded function CEIL_FLOOR() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 CEIL_FLOOR(float48 x, unsigned int8 n)
+.................... {
+....................    float48 y, res;
+....................    unsigned int32 l;
+....................    int1 s;
+.................... 
+....................    s = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       y = -y;
+....................    }
+.................... 
+....................    if (y <= 32768.0)
+....................       res = (float48)(unsigned int16)y;
+.................... 
+....................    else if (y < 549755813888.0)
+....................    {
+....................       l = (unsigned int32)(y*0.000030517578125);
+....................       y = 32768.0*(y*0.000030517578125 - (float48)l);
+....................       res = 32768.0*(float48)l;
+....................       res += (float48)(unsigned int16)y;
+....................    }
+....................    else
+....................    {  
+....................       res = y;
+....................       y = 0.0;
+....................    }
+....................    
+....................    if(y != 0)
+....................       y = y - (float48)(unsigned int16)y;
+.................... 
+....................    if (s)
+....................       res = -res;
+.................... 
+....................    if (y != 0)
+....................    {
+....................       if (s == 1 && n == 0)
+....................          res -= 1.0;
+.................... 
+....................       if (s == 0 && n == 1)
+....................          res += 1.0;
+....................    }
+....................    if (x == 0)
+....................       res = 0;
+.................... 
+....................    return (res);
+.................... }
+.................... 
+.................... 
+.................... // Overloaded function CEIL_FLOOR() for data type - Float64
+.................... float64 CEIL_FLOOR(float64 x, unsigned int8 n)
+.................... {
+....................    float64 y, res;
+....................    int64 l;
+....................    int1 s;
+.................... 
+....................    s = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       y = -y;
+....................    }
+.................... 
+....................    if (y <= 32768.0)
+....................       res = (float64)(unsigned int16)y;
+....................    else if (y < 4503599627370496.0)
+....................    {
+....................       l = (int64)(y*0.000030517578125);
+....................       y = 32768.0*(y*0.000030517578125 - (float64)l);
+....................       res = 32768.0*(float64)l;
+....................       res += (float64)(unsigned int16)y;
+....................    }
+....................    else
+....................    {
+....................       res = y;
+....................       y = 0.0;
+....................    }
+....................    
+....................    if(y != 0)
+....................       y = y - (float64)(unsigned int16)y;
+.................... 
+....................    if (s)
+....................       res = -res;
+.................... 
+....................    if (y != 0)
+....................    {
+....................       if (s == 1 && n == 0)
+....................          res -= 1.0;
+.................... 
+....................       if (s == 0 && n == 1)
+....................          res += 1.0;
+....................    }
+....................    
+....................    if (x == 0)
+....................       res = 0;
+.................... 
+....................    return (res);
+.................... }
+.................... #endif
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float floor(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : rounds down the number x.
+.................... // Date : N/A
+.................... //
+.................... float32 floor(float32 x)
+.................... {
+....................    return CEIL_FLOOR(x,0);
+.................... }
+.................... // Following 2 functions are overloaded functions of floor() for PCD
+.................... // Overloaded function floor() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 floor(float48 x)
+.................... {
+....................    return CEIL_FLOOR(x, 0);
+.................... }
+.................... 
+.................... // Overloaded function floor() for data type - Float64
+.................... float64 floor(float64 x)
+.................... {
+....................    return CEIL_FLOOR(x, 0);
+.................... }
+.................... #endif
+.................... 
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float ceil(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : rounds up the number x.
+.................... // Date : N/A
+.................... //
+.................... float32 ceil(float32 x)
+.................... {
+....................    return CEIL_FLOOR(x, 1);
+.................... }
+.................... // Following 2 functions are overloaded functions of ceil() for PCD
+.................... // Overloaded function ceil() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 ceil(float48 x)
+.................... {
+....................    return CEIL_FLOOR(x, 1);
+.................... }
+.................... 
+.................... // Overloaded function ceil() for data type - Float64
+.................... float64 ceil(float64 x)
+.................... {
+....................    return CEIL_FLOOR(x, 1);
+.................... }
+.................... #endif
+.................... 
+....................  ////////////////////////////////////////////////////////////////////////////
+.................... //   float fabs(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : Computes the absolute value of floating point number x
+.................... // Returns : returns the absolute value of x
+.................... // Date : N/A
+.................... //
+.................... #define fabs abs
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float fmod(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : Computes the floating point remainder of x/y
+.................... // Returns : returns the value of x= i*y, for some integer i such that, if y
+.................... // is non zero, the result has the same isgn of x na dmagnitude less than the
+.................... // magnitude of y. If y is zero then a domain error occurs.
+.................... // Date : N/A
+.................... //
+.................... 
+.................... float fmod(float32 x,float32 y)
+.................... {
+....................    float32 i;
+....................    if (y!=0.0)
+....................    {
+....................       i=(x/y < 0.0)? ceil(x/y): floor(x/y);
+....................       return(x-(i*y));
+....................    }
+....................    else
+....................    {
+....................    #ifdef _ERRNO
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    #endif
+....................    }
+.................... }
+.................... //Overloaded function for fmod() for PCD
+.................... // Overloaded function fmod() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 fmod(float48 x,float48 y)
+.................... {
+....................    float48 i;
+....................    if (y!=0.0)
+....................    {
+....................       i=(x/y < 0.0)? ceil(x/y): floor(x/y);
+....................       return(x-(i*y));
+....................    }
+....................    else
+....................    {
+....................    #ifdef _ERRNO
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    #endif
+....................    }
+.................... }
+.................... // Overloaded function fmod() for data type - Float64
+.................... float64 fmod(float64 x,float64 y)
+.................... {
+....................    float64 i;
+....................    if (y!=0.0)
+....................    {
+....................       i=(x/y < 0.0)? ceil(x/y): floor(x/y);
+....................       return(x-(i*y));
+....................    }
+....................    else
+....................    {
+....................    #ifdef _ERRNO
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    #endif
+....................    }
+.................... }
+.................... #endif
+.................... //////////////////// Exponential and logarithmic functions ////////////////////
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float exp(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the value (e^x)
+.................... // Date : N/A
+.................... //
+.................... #define LN2 0.6931471805599453
+.................... #define LN2_INV 1.4426950408889634073
+.................... 
+.................... float const pe[6] = {0.000207455774, 0.00127100575, 0.00965065093,
+....................                      0.0554965651,  0.240227138,  0.693147172};
+.................... 
+.................... 
+.................... float32 exp(float32 x)
+.................... {
+....................    float32 y, res, r;
+....................    #if defined(__PCD__)
+....................    int8 data1;
+....................    #endif
+....................    signed int8 n;
+....................    int1 s;
+....................    #ifdef _ERRNO
+....................    if(x > 88.722838)
+....................    {
+....................       errno=ERANGE;
+....................       return(0);
+....................    }
+....................    #endif
+....................    n = (signed int16)(x*LN2_INV);
+....................    s = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       n = -n;
+....................       y = -y;
+....................    }
+.................... 
+....................    res = 0.0;
+.................... #if !defined(__PCD__)
+....................    *((unsigned int8 *)(&res)) = n + 0x7F;
+.................... #endif
+.................... 
+.................... #if defined(__PCD__)  // Takes care of IEEE format for PCD
+....................    data1 = n+0x7F;
+....................    if(bit_test(data1,0))
+....................    bit_set(*(((unsigned int8 *)(&res)+2)),7);
+....................    rotate_right(&data1,1);
+....................    bit_clear(data1,7);
+....................    *(((unsigned int8 *)(&res)+3)) = data1;
+.................... #endif
+.................... 
+....................    y = y*LN2_INV - (float32)n;
+.................... 
+....................    r = pe[0]*y + pe[1];
+....................    r = r*y + pe[2];
+....................    r = r*y + pe[3];
+....................    r = r*y + pe[4];
+....................    r = r*y + pe[5];
+.................... 
+....................    res = res*(1.0 + y*r);
+.................... 
+....................    if (s)
+....................       res = 1.0/res;
+....................    return(res);
+.................... }
+.................... 
+.................... 
+.................... //Overloaded function for exp() for PCD
+.................... // Overloaded function exp() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 exp(float48 x)
+.................... {
+....................    float48 y, res, r;
+....................    int8 data1;
+....................    signed int8 n;
+....................    int1 s;
+....................    #ifdef _ERRNO
+....................    if(x > 88.722838)
+....................    {
+....................       errno=ERANGE;
+....................       return(0);
+....................    }
+....................    #endif
+....................    n = (signed int16)(x*LN2_INV);
+....................    s = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       n = -n;
+....................       y = -y;
+....................    }
+.................... 
+....................    res = 0.0;
+.................... 
+....................    data1 = n+0x7F;
+....................    if(bit_test(data1,0))
+....................    bit_set(*(((unsigned int8 *)(&res)+4)),7);
+....................    rotate_right(&data1,1);
+....................    bit_clear(data1,7);
+....................    *(((unsigned int8 *)(&res)+5)) = data1;
+.................... 
+....................    y = y*LN2_INV - (float48)n;
+.................... 
+....................    r = pe[0]*y + pe[1];
+....................    r = r*y + pe[2];
+....................    r = r*y + pe[3];
+....................    r = r*y + pe[4];
+....................    r = r*y + pe[5];
+.................... 
+....................    res = res*(1.0 + y*r);
+.................... 
+....................    if (s)
+....................       res = 1.0/res;
+....................    return(res);
+.................... }
+.................... 
+.................... // Overloaded function exp() for data type - Float64
+.................... float64 const pe_64[12] ={9.30741400474913e-011,-4.28655416283316e-011,
+....................                           8.71486547014137e-009,9.84458531538385e-008,
+....................                           1.32588296983536e-006,1.52489283823016e-005,
+....................                           0.000154037598423921,0.00133335487036216,
+....................                           0.00961812936407326,0.0555041086222122,
+....................                           0.240226506962827,0.693147180559823};
+.................... 
+.................... float64 exp(float64 x)
+.................... {
+....................    float64 y, res, r;
+....................    unsigned int16 data1, data2;
+....................    unsigned int16 *p;
+....................    signed int16 n;
+....................    int1 s;
+....................    #ifdef _ERRNO
+....................    if(x > 709.7827128)
+....................    {
+....................       errno=ERANGE;
+....................       return(0);
+....................    }
+....................    #endif
+....................    y = x*LN2_INV;
+....................    n = (signed int16)y;
+....................    s = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       n = -n;
+....................       y = -y;
+....................    }
+.................... 
+....................    res = 0.0;
+.................... 
+.................... #if !defined(__PCD__)
+....................    *((unsigned int16 *)(&res)) = n + 0x7F;
+.................... #endif
+....................    p= (((unsigned int16 *)(&res))+3);
+....................    data1 = *p;
+....................    data2 = *p;   
+....................    data1 = n + 0x3FF;
+....................    data1 = data1 <<4;
+....................    if(bit_test(data2,15))
+....................    bit_set(data1,15);
+....................    data2 = data2 & 0x000F;
+....................    data1 ^= data2;
+.................... 
+....................    *(((unsigned int16 *)(&res)+3)) = data1;
+.................... 
+.................... 
+....................    y = y*LN2_INV - (float64)n;
+.................... 
+....................    r = pe_64[0]*y + pe_64[1];
+....................    r = r*y + pe_64[2];
+....................    r = r*y + pe_64[3];
+....................    r = r*y + pe_64[4];
+....................    r = r*y + pe_64[5];
+....................    r = r*y + pe_64[6];
+....................    r = r*y + pe_64[7];
+....................    r = r*y + pe_64[8];
+....................    r = r*y + pe_64[9];
+....................    r = r*y + pe_64[10];
+....................    r = r*y + pe_64[11];
+....................    
+....................    res = res*(1.0 + y*r);
+.................... 
+....................    if (s)
+....................       res = 1.0/res;
+....................    return(res);
+.................... }
+.................... #ENDIF
+.................... 
+.................... 
+.................... /************************************************************/
+.................... 
+.................... float32 const pl[4] = {-1.080310025160955, 1.999999947089217};
+.................... float32 const ql[4] = {0.091284365719509, -0.873491916557671};
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float log(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the the natural log of x
+.................... // Date : N/A
+.................... //
+.................... float32 log(float32 x)
+.................... {
+....................    float32 y, res, r, y2;
+....................    #if defined(__PCD__)
+....................    unsigned int8  data1,data2;
+....................    #endif
+....................    signed int8 n;
+....................    #ifdef _ERRNO
+....................    if(x <0)
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    if(x ==0)
+....................    {
+....................       errno=ERANGE;
+....................       return(0);
+....................    }
+....................    #endif
+....................    y = x;
+.................... 
+....................    if (y != 1.0)
+....................    {
+.................... #if !defined(__PCD__)
+....................     *((unsigned int8 *)(&y)) = 0x7E; 
+.................... #endif
+.................... 
+.................... #if defined(__PCD__) // Takes care of IEEE format
+....................    data2 = *(((unsigned int8 *)(&y))+3);
+....................    *(((unsigned int8 *)(&y))+3) = 0x3F;
+....................    data1 = *(((unsigned int8 *)(&y))+2);
+....................    bit_clear(data1,7);
+....................    *(((unsigned int8 *)(&y))+2) = data1;
+....................    if(bit_test(data2,7))
+....................      bit_set(*(((unsigned int8 *)(&y))+3),7);
+.................... #endif
+.................... 
+....................       y = (y - 1.0)/(y + 1.0);
+.................... 
+....................       y2=y*y;
+.................... 
+....................       res = pl[0]*y2 + pl[1];
+.................... 
+....................       r = ql[0]*y2 + ql[1];
+....................       r = r*y2 + 1.0;
+.................... 
+....................       res = y*res/r;
+.................... #if !defined(__PCD__)
+....................       n = *((unsigned int8 *)(&x)) - 0x7E;
+.................... #endif
+.................... #if defined(__PCD__) 
+....................     data1 = *(((unsigned int8 *)(&x)+3));
+....................     rotate_left(&data1,1);
+....................     data2 = *(((unsigned int8 *)(&x)+2));
+....................     if(bit_test (data2,7))
+....................       bit_set(data1,0);
+....................     n = data1 - 0x7E;
+.................... #endif
+.................... 
+....................       if (n<0) 
+....................          r = -(float32)-n;
+....................       else
+....................          r = (float32)n;
+.................... 
+....................       res += r*LN2;
+....................    }
+.................... 
+....................    else
+....................       res = 0.0;
+.................... 
+....................    return(res);
+.................... }
+.................... 
+.................... //Overloaded function for log() for PCD
+.................... // Overloaded function log() for data type - Float48
+.................... #if defined(__PCD__)
+.................... // Overloaded function log() for data type - float64
+.................... float64 const pl_64[4] = {-0.145694052150681, 1.365485300000370,
+....................                           -3.120535668274329, 2.000000000000000};
+.................... 
+.................... float64 const ql_64[4] = {0.006047500465908, -0.208298281937234,
+....................                           1.113943039156721, -1.893601167470470};
+.................... 
+.................... float48 log(float48 x)
+.................... {
+....................    float48 y, res, r, y2;
+....................    unsigned int8  data1,data2;
+....................    signed int8 n;
+.................... #ifdef _ERRNO
+....................    if(x <0)
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    if(x ==0)
+....................    {
+....................       errno=ERANGE;
+....................       return(0);
+....................    }
+.................... #endif
+....................    y = x;
+.................... 
+....................    if (y != 1.0)
+....................    {
+.................... 
+.................... #if !defined(__PCD__)
+....................       *((unsigned int8 *)(&y)) = 0x7E; 
+.................... #endif
+....................       data2 = *(((unsigned int8 *)(&y))+5);
+....................       *(((unsigned int8 *)(&y))+5) = 0x3F;
+....................       data1 = *(((unsigned int8 *)(&y))+4);
+....................       bit_clear(data1,7);
+....................       *(((unsigned int8 *)(&y))+4) = data1;
+.................... 
+....................       if(bit_test(data2,7))
+....................       bit_set(*(((unsigned int8 *)(&y))+4),7);
+....................       y = (y - 1.0)/(y + 1.0);
+.................... 
+....................       y2=y*y;
+.................... 
+....................       res = pl_64[0]*y2 + pl_64[1];
+....................       res = res*y2 + pl_64[2];
+....................       res = res*y2 + pl_64[3];
+.................... 
+....................       r = ql_64[0]*y2 + ql_64[1];
+....................       r = r*y2 + ql_64[2];
+....................       r = r*y2 + ql_64[3];
+....................       r = r*y2 + 1.0; 
+....................       res = y*res/r;
+.................... 
+....................       data1 = *(((unsigned int8 *)(&x)+5));
+....................       rotate_left(&data1,1);
+....................       data2 = *(((unsigned int8 *)(&x)+4));
+....................       if(bit_test (data2,7))
+....................       bit_set(data1,0);
+....................       
+....................       n = data1 - 0x7E;
+.................... 
+....................       if (n<0)
+....................       r = -(float48)-n;
+....................       else
+....................       r = (float48)n;
+.................... 
+....................       res += r*LN2;
+....................    }
+.................... 
+....................    else
+....................    res = 0.0;
+.................... 
+....................    return(res);
+.................... }
+.................... 
+.................... float64 log(float64 x)
+.................... {
+....................    float64 y, res, r, y2;
+....................    unsigned int16  data1,data2;
+....................    unsigned int16 *p;
+....................    signed int16 n;
+....................    #ifdef _ERRNO
+....................    if(x <0)
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    if(x ==0)
+....................    {
+....................       errno=ERANGE;
+....................       return(0);
+....................    }
+....................    #endif
+....................    y = x;
+.................... 
+....................    if (y != 1.0)
+....................    {
+....................    #if !defined(__PCD__)
+....................        *((unsigned int8 *)(&y)) = 0x7E; 
+....................    #endif
+....................       p= (((unsigned int16 *)(&y))+3);
+....................       data1 = *p;
+....................       data2 = *p;
+....................       data1 = 0x3FE;
+....................       data1 = data1 <<4;
+....................       if(bit_test (data2,15))
+....................          bit_set(data1,15);
+....................       data2 = data2 & 0x000F;
+....................       data1 ^=data2;
+.................... 
+....................       *p = data1;
+.................... 
+....................       y = (y - 1.0)/(y + 1.0);
+.................... 
+....................       y2=y*y;
+.................... 
+....................       res = pl_64[0]*y2 + pl_64[1];
+....................       res = res*y2 + pl_64[2];
+....................       res = res*y2 + pl_64[3];
+.................... 
+....................       r = ql_64[0]*y2 + ql_64[1];
+....................       r = r*y2 + ql_64[2];
+....................       r = r*y2 + ql_64[3];
+....................       r = r*y2 + 1.0;
+.................... 
+....................       res = y*res/r;
+....................  
+....................       p= (((unsigned int16 *)(&x))+3);
+....................       data1 = *p;
+....................       bit_clear(data1,15);
+....................       data1 = data1 >>4;    
+....................       n = data1 - 0x3FE;
+.................... 
+.................... 
+....................       if (n<0)
+....................          r = -(float64)-n;
+....................       else
+....................          r = (float64)n;
+.................... 
+....................       res += r*LN2;
+....................    }
+.................... 
+....................    else
+....................       res = 0.0;
+.................... 
+....................    return(res);
+.................... }
+.................... #endif
+.................... 
+.................... 
+.................... #define LN10 2.3025850929940456
+.................... #define LN10_INV 0.4342944819032518276
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float log10(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the the log base 10 of x
+.................... // Date : N/A
+.................... //
+.................... float32 log10(float32 x)
+.................... {
+....................    float32 r;
+.................... 
+....................    r = log(x);
+....................    r = r*LN10_INV;
+....................    return(r);
+.................... }
+.................... 
+.................... //Overloaded functions for log10() for PCD
+.................... // Overloaded function log10() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 log10(float48 x)
+.................... {
+....................    float48 r;
+.................... 
+....................    r = log(x);
+....................    r = r*LN10_INV;
+....................    return(r);
+.................... }
+.................... 
+.................... // Overloaded function log10() for data type - Float64
+.................... float64 log10(float64 x)
+.................... {
+....................    float64 r;
+.................... 
+....................    r = log(x);
+....................    r = r*LN10_INV;
+....................    return(r);
+.................... }
+.................... #endif
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float modf(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description :breaks the argument value int integral and fractional parts,
+.................... // ach of which have the same sign as the argument.  It stores the integral part
+.................... // as a float in the object pointed to by the iptr
+.................... // Returns : returns the signed fractional part of value.
+.................... // Date : N/A
+.................... //
+.................... 
+.................... float32 modf(float32 value,float32 *iptr)
+.................... {
+....................    *iptr=(value < 0.0)? ceil(value): floor(value);
+....................    return(value - *iptr);
+.................... }
+.................... //Overloaded functions for modf() for PCD
+.................... // Overloaded function modf() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 modf(float48 value,float48 *iptr)
+.................... {
+....................    *iptr=(value < 0.0)? ceil(value): floor(value);
+....................    return(value - *iptr);
+.................... }
+.................... // Overloaded function modf() for data type - Float64
+.................... float64 modf(float64 value,float64 *iptr)
+.................... {
+....................    *iptr=(value < 0.0)? ceil(value): floor(value);
+....................    return(value - *iptr);
+.................... }
+.................... #endif
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float pwr(float x,float y)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the value (x^y)
+.................... // Date : N/A
+.................... // Note : 0 is returned when the function will generate an imaginary number
+.................... //
+.................... float32 pwr(float32 x,float32 y)
+.................... {
+....................    if(0 > x && fmod(y, 1) == 0) {
+....................       if(fmod(y, 2) == 0) {
+....................          return (exp(log(-x) * y));
+....................       } else {
+....................          return (-exp(log(-x) * y));
+....................       }
+....................    } else if(0 > x && fmod(y, 1) != 0) {
+....................       return 0;
+....................    } else {
+....................       if(x != 0 || 0 >= y) {
+....................          return (exp(log(x) * y));
+....................       }
+....................    }
+.................... }
+.................... //Overloaded functions for pwr() for PCD
+.................... // Overloaded function pwr() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 pwr(float48 x,float48 y)
+.................... {
+....................    if(0 > x && fmod(y, 1) == 0) {
+....................       if(fmod(y, 2) == 0) {
+....................          return (exp(log(-x) * y));
+....................       } else {
+....................          return (-exp(log(-x) * y));
+....................       }
+....................    } else if(0 > x && fmod(y, 1) != 0) {
+....................       return 0;
+....................    } else {
+....................       if(x != 0 || 0 >= y) {
+....................          return (exp(log(x) * y));
+....................       } else return 0;
+....................    }
+.................... }
+.................... // Overloaded function pwr() for data type - Float64
+.................... float64 pwr(float64 x,float64 y)
+.................... {
+....................    if(0 > x && fmod(y, 1) == 0) {
+....................       if(fmod(y, 2) == 0) {
+....................          return (exp(log(-x) * y));
+....................       } else {
+....................          return (-exp(log(-x) * y));
+....................       }
+....................    } else if(0 > x && fmod(y, 1) != 0) {
+....................       return 0;
+....................    } else {
+....................       if(x != 0 || 0 >= y) {
+....................          return (exp(log(x) * y));
+....................       } else return 0;
+....................    }
+.................... }
+.................... #endif
+.................... 
+.................... //////////////////// Power functions ////////////////////
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float pow(float x,float y)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the value (x^y)
+.................... // Date : N/A
+.................... // Note : 0 is returned when the function will generate an imaginary number
+.................... //
+.................... float32 pow(float32 x,float32 y)
+.................... {
+....................    if(0 > x && fmod(y, 1) == 0) {
+....................       if(fmod(y, 2) == 0) {
+....................          return (exp(log(-x) * y));
+....................       } else {
+....................          return (-exp(log(-x) * y));
+....................       }
+....................    } else if(0 > x && fmod(y, 1) != 0) {
+....................       return 0;
+....................    } else {
+....................       if(x != 0 || 0 >= y) {
+....................          return (exp(log(x) * y));
+....................       } else return 0;
+....................    }
+.................... }
+.................... //Overloaded functions for pow() for PCD
+.................... // Overloaded function for pow() data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 pow(float48 x,float48 y)
+.................... {
+....................    if(0 > x && fmod(y, 1) == 0) {
+....................       if(fmod(y, 2) == 0) {
+....................          return (exp(log(-x) * y));
+....................       } else {
+....................          return (-exp(log(-x) * y));
+....................       }
+....................    } else if(0 > x && fmod(y, 1) != 0) {
+....................       return 0;
+....................    } else {
+....................       if(x != 0 || 0 >= y) {
+....................          return (exp(log(x) * y));
+....................       } else return 0;
+....................    }
+.................... }
+.................... 
+.................... // Overloaded function pow() for data type - Float64
+.................... float64 pow(float64 x,float64 y)
+.................... {
+....................    if(0 > x && fmod(y, 1) == 0) {
+....................       if(fmod(y, 2) == 0) {
+....................          return (exp(log(-x) * y));
+....................       } else {
+....................          return (-exp(log(-x) * y));
+....................       }
+....................    } else if(0 > x && fmod(y, 1) != 0) {
+....................       return 0;
+....................    } else {
+....................       if(x != 0 || 0 >= y) {
+....................          return (exp(log(x) * y));
+....................       } else return 0;
+....................    }
+.................... }
+.................... #endif
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float sqrt(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the square root of x
+.................... // Date : N/A
+.................... //
+.................... float32 sqrt(float32 x)
+.................... {
+....................    float32 y, res;
+....................    #if defined(__PCD__)
+....................    unsigned int16 data1,data2;
+....................    #endif
+....................    #if !defined(__PCD__)
+....................    unsigned int8 *p;
+....................    #endif
+.................... 
+....................    #ifdef _ERRNO
+....................    if(x < 0)
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    #endif
+.................... 
+....................    if( x<=0.0)
+....................       return(0.0);
+.................... 
+....................    y=x;
+....................    
+....................    #if !defined(__PCD__)
+....................     p=&y;
+....................    (*p)=(unsigned int8)((((unsigned int16)(*p)) + 127) >> 1);
+....................    #endif
+....................    
+....................    #if defined(__PCD__)
+....................     data1 = *(((unsigned int8 *)(&y))+3);
+....................     data2 = *(((unsigned int8 *)(&y))+2);
+....................     rotate_left(&data1,1);    
+....................     if(bit_test(data2,7))    
+....................        bit_set(data1,0);    
+....................     data1 = ((data1+127) >>1);
+....................     bit_clear(data2,7);
+....................     if(bit_test(data1,0))
+....................        bit_set(data2,7);
+....................     data1 = data1 >>1;
+....................     *(((unsigned int8 *)(&y))+3) = data1;
+....................     *(((unsigned int8 *)(&y))+2) = data2;
+....................     
+....................   #endif
+.................... 
+....................    do {
+....................       res=y;
+....................       y+=(x/y);
+.................... 
+....................       #if !defined(__PCD__)
+....................      (*p)--;
+....................    #endif
+....................    
+....................    #if defined(__PCD__)
+....................     data1 = *(((unsigned int8 *)(&y))+3);
+....................     data2 = *(((unsigned int8 *)(&y))+2);
+....................     rotate_left(&data1,1);
+....................     if(bit_test(data2,7))
+....................        bit_set(data1,0);    
+....................     data1--;
+....................     bit_clear(data2,7);
+....................     if(bit_test(data1,0))
+....................        bit_set(data2,7);
+....................     data1 = data1 >>1;
+....................     *(((unsigned int8 *)(&y))+3) = data1;
+....................     *(((unsigned int8 *)(&y))+2) = data2;
+....................     
+....................   #endif
+....................    } while(res != y);
+.................... 
+....................    return(res);
+.................... }
+.................... //Overloaded functions for sqrt() for PCD
+.................... // Overloaded function sqrt() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 sqrt(float48 x)
+.................... {
+....................    float48 y, res;
+....................    unsigned int16 data1,data2;
+....................    unsigned int8 *p;
+.................... 
+....................    #ifdef _ERRNO
+....................    if(x < 0)
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    #endif
+.................... 
+....................    if( x<=0.0)
+....................       return(0.0);
+.................... 
+....................    y=x;
+....................    
+....................    #if !defined(__PCD__)
+....................     p=&y;
+....................    (*p)=(unsigned int8)((((unsigned int16)(*p)) + 127) >> 1);
+....................    #endif
+....................    
+....................    #if defined(__PCD__)
+....................     p = (((unsigned int8 *)(&y))+5);
+....................     data1 = *(((unsigned int8 *)(&y))+5);
+....................     data2 = *(((unsigned int8 *)(&y))+4);
+....................     rotate_left(&data1,1);
+....................     if(bit_test(data2,7))
+....................        bit_set(data1,0);    
+....................     data1 = ((data1+127) >>1);
+....................     bit_clear(data2,7);
+....................     if(bit_test(data1,0))
+....................        bit_set(data2,7);
+....................     data1 = data1 >>1;
+....................     *(((unsigned int8 *)(&y))+5) = data1;
+....................     *(((unsigned int8 *)(&y))+4) = data2;
+....................     
+....................   #endif
+.................... 
+....................    do {
+....................       res=y;
+....................       y+=(x/y);
+.................... 
+....................       #if !defined(__PCD__)
+....................      (*p)--;
+....................    #endif
+....................    
+....................     data1 = *(((unsigned int8 *)(&y))+5);
+....................     data2 = *(((unsigned int8 *)(&y))+4);
+....................     rotate_left(&data1,1);
+....................     if(bit_test(data2,7))
+....................        bit_set(data1,0);    
+....................     data1--;
+....................     bit_clear(data2,7);
+....................     if(bit_test(data1,0))
+....................        bit_set(data2,7);
+....................     data1 = data1 >>1;
+....................     *(((unsigned int8 *)(&y))+5) = data1;
+....................     *(((unsigned int8 *)(&y))+4) = data2;
+....................     
+....................    } while(res != y);
+.................... 
+....................    return(res);
+.................... }
+.................... 
+.................... // Overloaded function sqrt() for data type - Float64
+.................... float64 sqrt(float64 x)
+.................... {
+....................    float64 y, res;
+....................    unsigned int16 *p;
+....................    unsigned int16 temp1,temp2;
+.................... 
+....................    #ifdef _ERRNO
+....................    if(x < 0)
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    #endif
+.................... 
+....................    if( x<=0.0)
+....................       return(0.0);
+.................... 
+....................    y=x;
+....................    p= (((unsigned int16 *)(&y))+3);
+....................    temp1 = *p;
+....................    temp2 = *p;
+....................    bit_clear(temp1,15);
+....................    temp1 = (temp1>>4)+1023;
+....................    temp1 = temp1 >> 1;
+....................    temp1 = (temp1<<4) & 0xFFF0;
+....................    if(bit_test(temp2,15))
+....................       bit_set(temp1,15);
+....................    temp2 = temp2 & 0x000F;
+....................    temp1 ^= temp2;
+....................    
+....................    (*p) = temp1;
+....................    
+....................    do {
+....................       res=y;
+....................       y+=(x/y);
+....................      temp1 = *p;
+....................      temp2 = *p;
+....................      bit_clear(temp1,15);
+....................      temp1 = (temp1>>4);
+....................      temp1--;
+....................      temp1 = (temp1<<4) & 0xFFF0;
+....................      if(bit_test(temp2,15))
+....................         bit_set(temp1,15);
+....................      temp2 = temp2 & 0x000F;
+....................      temp1 ^= temp2;
+....................      (*p) = temp1;
+.................... 
+....................    } while(res != y);
+.................... 
+....................    return(res);
+.................... }
+.................... #endif
+.................... 
+.................... ////////////////////////////// Trig Functions //////////////////////////////
+.................... #ifdef PI_DIV_BY_TWO_INV
+.................... #undef PI_DIV_BY_TWO_INV
+.................... #endif
+.................... #define PI_DIV_BY_TWO_INV 0.63661977236758134
+.................... #ifdef PI_DIV_BY_TWO
+.................... #undef PI_DIV_BY_TWO
+.................... #endif
+.................... #define PI_DIV_BY_TWO   1.5707963267948966
+.................... #ifdef TWOBYPI
+.................... #undef TWOBYPI
+.................... #endif
+.................... #define TWOBYPI          0.6366197723675813
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float cos(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the cosine value of the angle x, which is in radian
+.................... // Date : 9/20/2001
+.................... //
+.................... float32 cos(float32 x)
+.................... {
+....................    float32 y, t, t2 = 1.0;
+....................    unsigned int8 quad, i;
+....................    float32 frac;
+....................    float32 p[5] = {                    //by the series definition for cosine
+....................       -0.49999999456337096,            // sum ( ( (-1)^n * x^2n )/(2n)! )
+....................        0.04166663896921267,
+....................       -0.00138883894522527,
+....................        0.00002476138231734,
+....................       -0.00000026070414770
+....................       //-0.00000000001147,
+....................       // 0.00000000000005
+....................    };
+.................... 
+....................    if (x < 0) x = -x;                  // absolute value of input
+.................... 
+....................    quad = (unsigned int8)(x * PI_DIV_BY_TWO_INV);    // quadrant
+....................    frac = (x * PI_DIV_BY_TWO_INV) - quad;  // fractional part of input
+....................    quad = quad % 4;                    // quadrant (0 to 3)
+.................... 
+....................    if (quad == 0 || quad == 2)
+....................       t = frac * PI_DIV_BY_TWO;
+....................    else if (quad == 1)
+....................       t = (1-frac) * PI_DIV_BY_TWO;
+....................    else // should be 3
+....................       t = (frac-1) * PI_DIV_BY_TWO;
+.................... 
+....................    y = 1.0;
+....................    t = t * t;
+....................    for (i = 0; i <= 4; i++)
+....................    {
+....................       t2 = t2 * t;
+....................       y = y + p[i] * t2;
+....................    }
+.................... 
+....................    if (quad == 2 || quad == 1)
+....................       y = -y;  // correct sign
+.................... 
+....................    return (y);
+.................... }
+.................... 
+.................... 
+.................... //Overloaded functions for cos() for PCD
+.................... // Overloaded function cos() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 cos(float48 x)
+.................... {
+....................    float48 y, t, t2 = 1.0;
+....................    unsigned int8 quad, i;
+....................    float48 frac;
+....................    float48 p[6] = {                    //by the series definition for cosine
+....................       -0.5,                            // sum ( ( (-1)^n * x^2n )/(2n)! )
+....................        0.04166666666667,
+....................       -0.00138888888889,
+....................        0.00002480158730,
+....................       -0.00000027557319,
+....................        0.00000000208767
+....................    };
+.................... 
+....................    if (x < 0) x = -x;                  // absolute value of input
+.................... 
+....................    quad = (unsigned int8)(x * PI_DIV_BY_TWO_INV);    // quadrant
+....................    frac = (x * PI_DIV_BY_TWO_INV) - quad;  // fractional part of input
+....................    quad = quad % 4;                    // quadrant (0 to 3)
+.................... 
+....................    if (quad == 0 || quad == 2)
+....................       t = frac * PI_DIV_BY_TWO;
+....................    else if (quad == 1)
+....................       t = (1-frac) * PI_DIV_BY_TWO;
+....................    else // should be 3
+....................       t = (frac-1) * PI_DIV_BY_TWO;
+.................... 
+....................    y = 0.999999999781;
+....................    t = t * t;
+....................    for (i = 0; i <= 5; i++)
+....................    {
+....................       t2 = t2 * t;
+....................       y = y + p[i] * t2;
+....................    }
+.................... 
+....................    if (quad == 2 || quad == 1)
+....................       y = -y;  // correct sign
+.................... 
+....................    return (y);
+.................... }
+.................... 
+.................... // Overloaded function cos() for data type - Float64
+.................... float64 cos(float64 x)
+.................... {
+....................    float64 y, t, t2 = 1.0;
+....................    unsigned int8 quad, i;
+....................    float64 frac;
+....................    float64 p_64[9] = {               //by the series definition for cosine
+....................      -0.49999999999998740,           // sum ( ( (-1)^n * x^2n )/(2n)! )             
+....................       0.04166666666656518,
+....................      -0.00138888888851691,
+....................       0.00002480158658490,
+....................      -0.00000027557239796,
+....................       0.00000000208715031,
+....................      -0.00000000001126577,
+....................       0.00000000000000427,
+....................       0.00000000000000372};
+.................... 
+....................    if (x < 0) x = -x;                  // absolute value of input
+.................... 
+....................    quad = (unsigned int8)(x * PI_DIV_BY_TWO_INV);    // quadrant
+....................    frac = (x * PI_DIV_BY_TWO_INV) - quad;  // fractional part of input
+....................    quad = quad % 4;                    // quadrant (0 to 3)
+.................... 
+....................    if (quad == 0 || quad == 2)
+....................       t = frac * PI_DIV_BY_TWO;
+....................    else if (quad == 1)
+....................       t = (1-frac) * PI_DIV_BY_TWO;
+....................    else // should be 3
+....................       t = (frac-1) * PI_DIV_BY_TWO;
+.................... 
+....................    y = 1.0;
+....................    t = t * t;
+....................    for (i = 0; i <= 8; i++)
+....................    {
+....................       t2 = t2 * t;
+....................       y = y + p_64[i] * t2;
+....................    }
+.................... 
+....................    if (quad == 2 || quad == 1)
+....................       y = -y;  // correct sign
+.................... 
+....................    return (y);
+.................... }
+.................... 
+.................... #endif
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float sin(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the sine value of the angle x, which is in radian
+.................... // Date : 9/20/2001
+.................... //
+.................... float32 sin(float32 x)
+.................... {
+....................    return cos(x - PI_DIV_BY_TWO);
+.................... }
+.................... 
+.................... //Overloaded functions for sin() for PCD
+.................... // Overloaded function sin() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 sin(float48 x)
+.................... {
+....................    return cos(x - PI_DIV_BY_TWO);
+.................... }
+.................... 
+.................... // Overloaded function sin() for data type - Float48
+.................... float64 sin(float64 x)
+.................... {
+....................    return cos(x - PI_DIV_BY_TWO);
+.................... }
+.................... #endif
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float tan(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the tangent value of the angle x, which is in radian
+.................... // Date : 9/20/2001
+.................... //
+.................... float32 tan(float32 x)
+.................... {
+....................    float32 c, s;
+.................... 
+....................    c = cos(x);
+....................    if (c == 0.0)
+....................       return (1.0e+36);
+.................... 
+....................    s = sin(x);
+....................    return(s/c);
+.................... }
+.................... //Overloaded functions for tan() for PCD
+.................... // Overloaded function tan() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 tan(float48 x)
+.................... {
+....................    float48 c, s;
+.................... 
+....................    c = cos(x);
+....................    if (c == 0.0)
+....................       return (1.0e+36);
+.................... 
+....................    s = sin(x);
+....................    return(s/c);
+.................... }
+.................... 
+.................... // Overloaded function tan() for data type - Float48
+.................... float64 tan(float64 x)
+.................... {
+....................    float64 c, s;
+.................... 
+....................    c = cos(x);
+....................    if (c == 0.0)
+....................       return (1.0e+36);
+.................... 
+....................    s = sin(x);
+....................    return(s/c);
+.................... }
+.................... #endif
+.................... 
+.................... float32 const pas[3] = {0.49559947, -4.6145309, 5.6036290};
+.................... float32 const qas[3] = {1.0000000,  -5.5484666, 5.6036290};
+.................... 
+.................... float32 ASIN_COS(float32 x, unsigned int8 n)
+.................... {
+....................    float32 y, res, r, y2;
+....................    int1 s;
+....................    #ifdef _ERRNO
+....................    if(x <-1 || x > 1)
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    #endif
+....................    s = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       y = -y;
+....................    }
+.................... 
+....................    if (y > 0.5)
+....................    {
+....................       y = sqrt((1.0 - y)*0.5);
+....................       n += 2;
+....................    }
+.................... 
+....................    y2=y*y;
+.................... 
+....................    res = pas[0]*y2 + pas[1];
+....................    res = res*y2 + pas[2];
+.................... 
+....................    r = qas[0]*y2 + qas[1];
+....................    r = r*y2 + qas[2];
+.................... 
+....................    res = y*res/r;
+.................... 
+....................    if (n & 2)     // |x| > 0.5
+....................       res = PI_DIV_BY_TWO - 2.0*res;
+....................    if (s)
+....................       res = -res;
+....................    if (n & 1)           // take arccos
+....................       res = PI_DIV_BY_TWO - res;
+.................... 
+....................    return(res);
+.................... }
+.................... 
+.................... 
+.................... //Overloaded functions for ASIN_COS() for PCD
+.................... // Overloaded function ASIN_COS() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 ASIN_COS(float48 x, unsigned int8 n)
+.................... {
+....................    float48 y, res, r, y2;
+....................    int1 s;
+....................    #ifdef _ERRNO
+....................    if(x <-1 || x > 1)
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    #endif
+....................    s = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       y = -y;
+....................    }
+.................... 
+....................    if (y > 0.5)
+....................    {
+....................       y = sqrt((1.0 - y)*0.5);
+....................       n += 2;
+....................    }
+.................... 
+....................    y2=y*y;
+.................... 
+....................    res = pas[0]*y2 + pas[1];
+....................    res = res*y2 + pas[2];
+.................... 
+....................    r = qas[0]*y2 + qas[1];
+....................    r = r*y2 + qas[2];
+.................... 
+....................    res = y*res/r;
+.................... 
+....................    if (n & 2)     // |x| > 0.5
+....................       res = PI_DIV_BY_TWO - 2.0*res;
+....................    if (s)
+....................       res = -res;
+....................    if (n & 1)           // take arccos
+....................       res = PI_DIV_BY_TWO - res;
+.................... 
+....................    return(res);
+.................... }
+.................... 
+.................... // Overloaded function ASIN_COS() for data type - Float64
+.................... double pas_64[5]={1.000000000000000,-2.069938587724477,1.421444580548907,
+....................                  -0.360690137621842,0.024929451660228};
+.................... 
+.................... double qas_64[5]={-2.236605254391134,1.719212122946451,-0.524122954476133,
+....................                    0.052808872045749,-0.000662536036570};
+....................                    
+.................... float64 ASIN_COS(float64 x, unsigned int8 n)
+.................... {
+....................    float64 y, res, r, y2;
+....................    int1 s;
+....................    #ifdef _ERRNO
+....................    if(x <-1 || x > 1)
+....................    {
+....................       errno=EDOM;
+....................    }
+....................    #endif
+....................    s = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       y = -y;
+....................    }
+.................... 
+....................    if (y > 0.5)
+....................    {
+....................       y = sqrt((1.0 - y)*0.5);
+....................       n += 2;
+....................    }
+.................... 
+....................    y2=y*y;
+.................... 
+....................    res = pas_64[4]*y2 + pas_64[3];
+....................    res = res*y2 + pas_64[2];
+....................    res = res*y2 + pas_64[1];
+....................    res = res*y2 + pas_64[0];
+.................... 
+....................    r = qas_64[4]*y2 + qas_64[3];
+....................    r = r*y2 + qas_64[2];
+....................    r = r*y2 + qas_64[1];
+....................    r = r*y2 + qas_64[0];
+....................    r = r*y2 + 1.0;
+.................... 
+....................    res = y*res/r;
+.................... 
+....................    if (n & 2)     // |x| > 0.5
+....................       res = PI_DIV_BY_TWO - 2.0*res;
+....................    if (s)
+....................       res = -res;
+....................    if (n & 1)           // take arccos
+....................       res = PI_DIV_BY_TWO - res;
+.................... 
+....................    return(res);
+.................... }
+.................... #endif
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float asin(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the arcsine value of the value x.
+.................... // Date : N/A
+.................... //
+.................... float32 asin(float32 x)
+.................... {
+....................    float32 r;
+.................... 
+....................    r = ASIN_COS(x, 0);
+....................    return(r);
+.................... }
+.................... //Overloaded functions for asin() for PCD
+.................... // Overloaded function asin() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 asin(float48 x)
+.................... {
+....................    float48 r;
+.................... 
+....................    r = ASIN_COS(x, 0);
+....................    return(r);
+.................... }
+.................... 
+.................... // Overloaded function asin() for data type - Float64
+.................... float64 asin(float64 x)
+.................... {
+....................    float64 r;
+.................... 
+....................    r = ASIN_COS(x, 0);
+....................    return(r);
+.................... }
+.................... #endif
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float acos(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the arccosine value of the value x.
+.................... // Date : N/A
+.................... //
+.................... float32 acos(float32 x)
+.................... {
+....................    float32 r;
+.................... 
+....................    r = ASIN_COS(x, 1);
+....................    return(r);
+.................... }
+.................... //Overloaded functions for acos() for PCD
+.................... // Overloaded function acos() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 acos(float48 x)
+.................... {
+....................    float48 r;
+.................... 
+....................    r = ASIN_COS(x, 1);
+....................    return(r);
+.................... }
+.................... 
+.................... // Overloaded function acos() for data type - Float64
+.................... float64 acos(float64 x)
+.................... {
+....................    float64 r;
+.................... 
+....................    r = ASIN_COS(x, 1);
+....................    return(r);
+.................... }
+.................... #endif
+.................... 
+.................... float32 const pat[4] = {0.17630401, 5.6710795, 22.376096, 19.818457};
+.................... float32 const qat[4] = {1.0000000,  11.368190, 28.982246, 19.818457};
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float atan(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : returns the arctangent value of the value x.
+.................... // Date : N/A
+.................... //
+.................... float32 atan(float32 x)
+.................... {
+....................    float32 y, res, r;
+....................    int1 s, flag;
+.................... 
+....................    s = 0;
+....................    flag = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       y = -y;
+....................    }
+.................... 
+....................    if (y > 1.0)
+....................    {
+....................       y = 1.0/y;
+....................       flag = 1;
+....................    }
+.................... 
+....................    res = pat[0]*y*y + pat[1];
+....................    res = res*y*y + pat[2];
+....................    res = res*y*y + pat[3];
+.................... 
+....................    r = qat[0]*y*y + qat[1];
+....................    r = r*y*y + qat[2];
+....................    r = r*y*y + qat[3];
+.................... 
+....................    res = y*res/r;
+.................... 
+.................... 
+....................    if (flag)                              // for |x| > 1
+....................       res = PI_DIV_BY_TWO - res;
+....................    if (s)
+....................       res = -res;
+.................... 
+....................    return(res);
+.................... }
+.................... //Overloaded functions for atan() for PCD
+.................... // Overloaded function atan() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 atan(float48 x)
+.................... {
+....................    float48 y, res, r;
+....................    int1 s, flag;
+.................... 
+....................    s = 0;
+....................    flag = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       y = -y;
+....................    }
+.................... 
+....................    if (y > 1.0)
+....................    {
+....................       y = 1.0/y;
+....................       flag = 1;
+....................    }
+.................... 
+....................    res = pat[0]*y*y + pat[1];
+....................    res = res*y*y + pat[2];
+....................    res = res*y*y + pat[3];
+.................... 
+....................    r = qat[0]*y*y + qat[1];
+....................    r = r*y*y + qat[2];
+....................    r = r*y*y + qat[3];
+.................... 
+....................    res = y*res/r;
+.................... 
+.................... 
+....................    if (flag)                              // for |x| > 1
+....................       res = PI_DIV_BY_TWO - res;
+....................    if (s)
+....................       res = -res;
+.................... 
+....................    return(res);
+.................... }
+.................... 
+.................... float64 pat_64[6]={0.999999999999999,2.249923645595566,1.771541617806449,
+....................                    0.579678874003185,0.072162702162882,0.002281100141660};
+.................... 
+.................... float64 qat_64[6]={2.583256978928510,2.432627277466967,1.016760379885393,
+....................                    0.182482977188688,0.011155377971690,0.000100013019160};
+.................... // Overloaded function atan() for data type - Float64
+.................... float64 atan(float64 x)
+.................... {
+....................    float64 y,y2, res, r;
+....................    int1 s, flag;
+.................... 
+....................    s = 0;
+....................    flag = 0;
+....................    y = x;
+.................... 
+....................    if (x < 0)
+....................    {
+....................       s = 1;
+....................       y = -y;
+....................    }
+.................... 
+....................    if (y > 1.0)
+....................    {
+....................       y = 1.0/y;
+....................       flag = 1;
+....................    }
+....................    y2 = y*y;
+....................    res = pat_64[5]*y2 + pat_64[4];
+....................    res = res*y2 + pat_64[3];
+....................    res = res*y2 + pat_64[2];
+....................    res = res*y2 + pat_64[1];
+....................    res = res*y2 + pat_64[0];
+.................... 
+....................    r = qat_64[5]*y2 + qat_64[4];
+....................    r = r*y2 + qat_64[3];
+....................    r = r*y2 + qat_64[2];
+....................    r = r*y2 + qat_64[1];
+....................    r = r*y2 + qat_64[0];
+....................    r = r*y2 + 1.0;
+.................... 
+....................    res = y*res/r;
+.................... 
+.................... 
+....................    if (flag)                              // for |x| > 1
+....................       res = PI_DIV_BY_TWO - res;
+....................    if (s)
+....................       res = -res;
+.................... 
+....................    return(res);
+.................... }
+.................... #endif
+.................... 
+.................... /////////////////////////////////////////////////////////////////////////////
+.................... //   float atan2(float y, float x)
+.................... /////////////////////////////////////////////////////////////////////////////
+.................... // Description :computes the principal value of arc tangent of y/x, using the
+.................... // signs of both the arguments to determine the quadrant of the return value
+.................... // Returns : returns the arc tangent of y/x.
+.................... // Date : N/A
+.................... //
+.................... 
+.................... float32 atan2(float32 y,float32 x)
+.................... {
+....................    float32 z;
+....................    int1 sign;
+....................    unsigned int8 quad;
+....................    sign=0;
+....................    quad=0; //quadrant
+....................    quad=((y<=0.0)?((x<=0.0)?3:4):((x<0.0)?2:1));
+....................    if(y<0.0)
+....................    {
+....................       sign=1;
+....................       y=-y;
+....................    }
+....................    if(x<0.0)
+....................    {
+....................       x=-x;
+....................    }
+....................    if (x==0.0)
+....................    {
+....................       if(y==0.0)
+....................       {
+....................       #ifdef _ERRNO
+....................       {
+....................          errno=EDOM;
+....................       }
+....................       #endif
+....................       }
+....................       else
+....................       {
+....................          if(sign)
+....................          {
+....................          return (-(PI_DIV_BY_TWO));
+....................          }
+....................          else
+....................          {
+....................          return (PI_DIV_BY_TWO);
+....................          }
+....................       }
+....................    }
+....................    else
+....................    {
+....................       z=y/x;
+....................       switch(quad)
+....................       {
+....................          case 1:
+....................          {
+....................             return atan(z);
+....................             break;
+....................          }
+....................          case 2:
+....................          {
+.................... //            return (atan(z)+PI_DIV_BY_TWO);  //2L3122
+....................             return (PI-atan(z));
+....................             break;
+....................          }
+....................          case 3:
+....................          {
+....................             return (atan(z)-PI);
+....................             break;
+....................          }
+....................          case 4:
+....................          {
+....................             return (-atan(z));
+....................             break;
+....................          }
+....................       }
+....................    }
+.................... }
+.................... 
+.................... //Overloaded functions for atan2() for PCD
+.................... // Overloaded function atan2() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 atan2(float48 y,float48 x)
+.................... {
+....................    float48 z;
+....................    int1 sign;
+....................    unsigned int8 quad;
+....................    sign=0;
+....................    quad=0; //quadrant
+....................    quad=((y<=0.0)?((x<=0.0)?3:4):((x<0.0)?2:1));
+....................    if(y<0.0)
+....................    {
+....................       sign=1;
+....................       y=-y;
+....................    }
+....................    if(x<0.0)
+....................    {
+....................       x=-x;
+....................    }
+....................    if (x==0.0)
+....................    {
+....................       if(y==0.0)
+....................       {
+....................       #ifdef _ERRNO
+....................       {
+....................          errno=EDOM;
+....................       }
+....................       #endif
+....................       }
+....................       else
+....................       {
+....................          if(sign)
+....................          {
+....................          return (-(PI_DIV_BY_TWO));
+....................          }
+....................          else
+....................          {
+....................          return (PI_DIV_BY_TWO);
+....................          }
+....................       }
+....................    }
+....................    else
+....................    {
+....................       z=y/x;
+....................       switch(quad)
+....................       {
+....................          case 1:
+....................          {
+....................             return atan(z);
+....................             break;
+....................          }
+....................          case 2:
+....................          {
+.................... //            return (atan(z)+PI_DIV_BY_TWO);  //2L3122
+....................             return (PI-atan(z));
+....................             break;
+....................          }
+....................          case 3:
+....................          {
+....................             return (atan(z)-PI);
+....................             break;
+....................          }
+....................          case 4:
+....................          {
+....................             return (-atan(z));
+....................             break;
+....................          }
+....................       }
+....................    }
+.................... }
+.................... 
+.................... // Overloaded function atan2() for data type - Float64
+.................... float64 atan2(float64 y,float64 x)
+.................... {
+....................    float64 z;
+....................    int1 sign;
+....................    unsigned int8 quad;
+....................    sign=0;
+....................    quad=0; //quadrant
+....................    quad=((y<=0.0)?((x<=0.0)?3:4):((x<0.0)?2:1));
+....................    if(y<0.0)
+....................    {
+....................       sign=1;
+....................       y=-y;
+....................    }
+....................    if(x<0.0)
+....................    {
+....................       x=-x;
+....................    }
+....................    if (x==0.0)
+....................    {
+....................       if(y==0.0)
+....................       {
+....................       #ifdef _ERRNO
+....................       {
+....................          errno=EDOM;
+....................       }
+....................       #endif
+....................       }
+....................       else
+....................       {
+....................          if(sign)
+....................          {
+....................          return (-(PI_DIV_BY_TWO));
+....................          }
+....................          else
+....................          {
+....................          return (PI_DIV_BY_TWO);
+....................          }
+....................       }
+....................    }
+....................    else
+....................    {
+....................       z=y/x;
+....................       switch(quad)
+....................       {
+....................          case 1:
+....................          {
+....................             return atan(z);
+....................             break;
+....................          }
+....................          case 2:
+....................          {
+.................... //            return (atan(z)+PI_DIV_BY_TWO);  //2L3122
+....................             return (PI-atan(z));
+....................             break;
+....................          }
+....................          case 3:
+....................          {
+....................             return (atan(z)-PI);
+....................             break;
+....................          }
+....................          case 4:
+....................          {
+....................             return (-atan(z));
+....................             break;
+....................          }
+....................       }
+....................    }
+.................... }
+.................... #endif
+.................... 
+.................... //////////////////// Hyperbolic functions ////////////////////
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float cosh(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : Computes the hyperbolic cosine value of x
+.................... // Returns : returns the hyperbolic cosine value of x
+.................... // Date : N/A
+.................... //
+.................... 
+.................... float32 cosh(float32 x)
+.................... {
+....................    return ((exp(x)+exp(-x))*0.5);
+.................... }
+.................... //Overloaded functions for cosh() for PCD
+.................... // Overloaded function cosh() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 cosh(float48 x)
+.................... {
+....................    return ((exp(x)+exp(-x))*0.5);
+.................... }
+.................... 
+.................... // Overloaded function cosh() for data type - Float64
+.................... float64 cosh(float64 x)
+.................... {
+....................    return ((exp(x)+exp(-x))*0.5);
+.................... }
+.................... #endif
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float sinh(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : Computes the hyperbolic sine value of x
+.................... // Returns : returns the hyperbolic sine value of x
+.................... // Date : N/A
+.................... //
+.................... 
+.................... float32 sinh(float32 x)
+.................... {
+.................... 
+....................    return ((exp(x) - exp(-x))*0.5);
+.................... }
+.................... //Overloaded functions for sinh() for PCD
+.................... // Overloaded function sinh() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 sinh(float48 x)
+.................... {
+.................... 
+....................    return ((exp(x) - exp(-x))*0.5);
+.................... }
+.................... 
+.................... // Overloaded function sinh() for data type - Float48
+.................... float64 sinh(float64 x)
+.................... {
+.................... 
+....................    return ((exp(x) - exp(-x))*0.5);
+.................... }
+.................... #endif
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float tanh(float x)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : Computes the hyperbolic tangent value of x
+.................... // Returns : returns the hyperbolic tangent value of x
+.................... // Date : N/A
+.................... //
+.................... 
+.................... float32 tanh(float32 x)
+.................... {
+....................    return(sinh(x)/cosh(x));
+.................... }
+.................... //Overloaded functions for tanh() for PCD
+.................... // Overloaded function tanh() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 tanh(float48 x)
+.................... {
+....................    return(sinh(x)/cosh(x));
+.................... }
+.................... 
+.................... // Overloaded function tanh() for data type - Float64
+.................... float64 tanh(float64 x)
+.................... {
+....................    return(sinh(x)/cosh(x));
+.................... }
+.................... #endif
+.................... 
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... //   float frexp(float x, signed int *exp)
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... // Description : breaks a floating point number into a normalized fraction and an integral
+.................... // power of 2. It stores the integer in the signed int object pointed to by exp.
+.................... // Returns : returns the value x, such that x is a double with magnitude in the interval
+.................... // [1/2,1) or zero, and value equals x times 2 raised to the power *exp.If value is zero,
+.................... // both parts of the result are zero.
+.................... // Date : N/A
+.................... //
+.................... 
+.................... #define LOG2 .30102999566398119521
+.................... #define LOG2_INV 3.32192809488736234787
+.................... float32 frexp(float32 x, signed int8 *exp)
+.................... {
+....................    float32 res;
+....................    int1 sign = 0;
+....................    if(x == 0.0)
+....................    {
+....................       *exp=0;
+....................       return (0.0);
+....................    }
+....................    if(x < 0.0)
+....................    {
+....................      x=-x;
+....................      sign=1;
+....................    }
+....................    if (x > 1.0)
+....................    {
+....................       *exp=(ceil(log10(x)*LOG2_INV));
+....................       res=x/(pow(2, *exp));
+....................       if (res == 1)
+....................       {
+....................          *exp=*exp+1;
+....................           res=.5;
+....................       }
+....................    }
+....................    else
+....................    {
+....................       if(x < 0.5)
+....................       {
+....................          *exp=-1;
+....................          res=x*2;
+....................       }
+....................       else
+....................       {
+....................          *exp=0;
+....................           res=x;
+....................       }
+....................    }
+....................    if(sign)
+....................    {
+....................       res=-res;
+....................    }
+....................    return res;
+.................... }
+.................... 
+.................... //Overloaded functions for frexp() for PCD
+.................... // Overloaded function frexp() for data type - Float48
+.................... #if defined(__PCD__)
+.................... float48 frexp(float48 x, signed int8 *exp)
+.................... {
+....................    float48 res;
+....................    int1 sign = 0;
+....................    if(x == 0.0)
+....................    {
+....................       *exp=0;
+....................       return (0.0);
+....................    }
+....................    if(x < 0.0)
+....................    {
+....................      x=-x;
+....................      sign=1;
+....................    }
+....................    if (x > 1.0)
+....................    {
+....................       *exp=(ceil(log10(x)*LOG2_INV));
+....................       res=x/(pow(2, *exp));
+....................       if (res == 1)
+....................       {
+....................          *exp=*exp+1;
+....................           res=.5;
+....................       }
+....................    }
+....................    else
+....................    {
+....................       if(x < 0.5)
+....................       {
+....................          *exp=-1;
+....................          res=x*2;
+....................       }
+....................       else
+....................       {
+....................          *exp=0;
+....................           res=x;
+....................       }
+....................    }
+....................    if(sign)
+....................    {
+....................       res=-res;
+....................    }
+....................    return res;
+.................... }
+.................... 
+.................... // Overloaded function frexp() for data type - Float64
+.................... float64 frexp(float64 x, signed int8 *exp)
+.................... {
+....................    float64 res;
+....................    int1 sign = 0;
+....................    if(x == 0.0)
+....................    {
+....................       *exp=0;
+....................       return (0.0);
+....................    }
+....................    if(x < 0.0)
+....................    {
+....................      x=-x;
+....................      sign=1;
+....................    }
+....................    if (x > 1.0)
+....................    {
+....................       *exp=(ceil(log10(x)*LOG2_INV));
+....................       res=x/(pow(2, *exp));
+....................       if (res == 1)
+....................       {
+....................          *exp=*exp+1;
+....................           res=.5;
+....................       }
+....................    }
+....................    else
+....................    {
+....................       if(x < 0.5)
+....................       {
+....................          *exp=-1;
+....................          res=x*2;
+....................       }
+....................       else
+....................       {
+....................          *exp=0;
+....................           res=x;
+....................       }
+....................    }
+....................    if(sign)
+....................    {
+....................       res=-res;
+....................    }
+....................    return res;
+.................... }
+.................... #endif
+.................... 
+.................... //////////////////////////////////////////////////////////////////////////////
+.................... //   float ldexp(float x, signed int *exp)
+.................... //////////////////////////////////////////////////////////////////////////////
+.................... // Description : multiplies a floating point number by an integral power of 2.
+.................... // Returns : returns the value of x times 2 raised to the power exp.
+.................... // Date : N/A
+.................... //
+.................... 
+.................... float32 ldexp(float32 value, signed int8 exp)
+.................... {
+....................    return (value * pow(2,exp));
+.................... }
+.................... //Overloaded functions for ldexp() for PCD
+.................... // Overloaded function ldexp() for data type - Float48
+.................... 
+.................... #if defined(__PCD__)
+.................... float48 ldexp(float48 value, signed int8 exp)
+.................... {
+....................    return (value * pow(2,exp));
+.................... }
+.................... // Overloaded function ldexp() for data type - Float64
+.................... float64 ldexp(float64 value, signed int8 exp)
+.................... {
+....................    return (value * pow(2,exp));
+.................... }
+.................... #endif
+.................... 
+.................... #endif
+.................... 
+.................... #include <stdio.h>
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... 
+.................... #ifndef _STDIO
+.................... #define _STDIO
+.................... #include <string.h>
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996,2008 Custom Computer Services            ////
+.................... //// This source code may only be used by licensed users of the CCS C   ////
+.................... //// compiler.  This source code may only be distributed to other       ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction  ////
+.................... //// or distribution is permitted without written permission.           ////
+.................... //// Derivative programs created using this software in object code     ////
+.................... //// form are not restricted in any way.                                ////
+.................... ////////////////////////////////////////////////////////////////////////////
+.................... 
+.................... #ifndef _STRING
+.................... #define _STRING
+.................... #include <stddef.h>
+.................... #include <ctype.h>
+.................... 
+.................... 
+.................... 
+.................... //////////////////////////////////////////////
+.................... //// Uncomment the following define to    ////
+.................... //// allow some functions to use a        ////
+.................... //// quicker algorithm, but use more ROM  ////
+.................... ////                                      ////
+.................... //// #define FASTER_BUT_MORE_ROM          ////
+.................... //////////////////////////////////////////////
+.................... 
+.................... 
+.................... 
+.................... /*Copying functions*/
+.................... /* standard template:
+....................    void *memmove(void *s1, void *s2, size_t n).
+....................    Copies max of n characters safely (not following ending '\0')
+....................    from s2 in s1; if s2 has less than n characters, appends 0 */
+.................... 
+.................... unsigned char *memmove(void *s1,void *s2,size_t n)
+.................... {
+....................    unsigned char *sc1;
+....................    unsigned char *sc2;
+....................    sc1=s1;
+....................    sc2=s2;
+....................    if(sc2<sc1 && sc1 <sc2 +n)
+....................       for(sc1+=n,sc2+=n;0<n;--n)
+....................          *--sc1=*--sc2;
+....................    else
+....................       for(;0<n;--n)
+....................          *sc1++=*sc2++;
+....................   return s1;
+....................   }
+.................... 
+.................... /* Standard template: char *strcpy(char *s1, const char *s2)
+....................    copies the string s2 including the null character to s1.
+....................    This is a compiler built in to handle the different address
+....................    spaces */
+.................... 
+.................... #define strcopy strcpy
+.................... 
+.................... /* standard template:
+....................    char *strncpy(char *s1, const char *s2, size_t n).
+....................    Copies max of n characters (not following ending '\0')
+....................    from s2 in s1; if s2 has less than n characters, appends 0 */
+.................... 
+.................... char *strncpy(char *s1, char *s2, size_t n)
+.................... {
+....................   char *s;
+.................... 
+....................   for (s = s1; n > 0 && *s2 != '\0'; n--)
+....................      *s++ = *s2++;
+....................   for (; n > 0; n--)
+....................      *s++ = '\0';
+.................... 
+....................   return(s1);
+.................... }
+.................... /***********************************************************/
+.................... 
+.................... /*concatenation functions*/
+.................... /* standard template: char *strcat(char *s1, const char *s2)
+.................... appends s2 to s1*/
+.................... 
+.................... char *strcat(char *s1, char *s2)
+.................... {
+....................    unsigned char *s;
+.................... 
+....................    for (s = s1; *s != '\0'; ++s);
+....................    while(*s2 != '\0')
+....................    {
+....................       *s = *s2;
+....................       ++s;
+....................       ++s2;
+....................    }
+.................... 
+....................    *s = '\0';
+....................    return(s1);
+.................... }
+.................... /* standard template: char *strncat(char *s1, char *s2,size_t n)
+.................... appends not more than n characters from s2 to s1*/
+.................... 
+.................... char *strncat(char *s1, char *s2, size_t n)
+.................... {
+....................    char *s;
+.................... 
+....................    for (s = s1; *s != '\0'; ++s);
+....................    while(*s2 != '\0' && 0<n)
+....................    {
+....................       *s = *s2;
+....................       ++s;
+....................       ++s2;
+....................       --n;
+....................    }
+.................... 
+....................    *s = '\0';
+....................    return(s1);
+.................... }
+.................... 
+.................... /***********************************************************/
+.................... 
+.................... 
+.................... /*comparison functions*/
+.................... /* standard template: signed int memcmp(void *s1, void *s2).
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */
+.................... 
+.................... signed int memcmp(void * s1,void *s2,size_t n)
+.................... {
+.................... unsigned char *su1, *su2;
+.................... for(su1=s1, su2=s2; 0<n; ++su1, ++su2, --n)
+.................... {
+....................    if(*su1!=*su2)
+....................       return ((*su1<*su2)?-1:1);
+.................... }
+.................... return 0;
+.................... }
+.................... 
+.................... /* standard template: int strcmp(const char *s1, const char *s2).
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */
+.................... 
+.................... signed int strcmp(char *s1, char *s2)
+.................... {
+....................    for (; *s1 == *s2; s1++, s2++)
+....................       if (*s1 == '\0')
+....................          return(0);
+....................    return((*s1 < *s2) ? -1: 1);
+.................... }
+.................... /* standard template: int strcoll(const char *s1, const char *s2).
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */
+.................... 
+.................... signed int strcoll(char *s1, char *s2)
+.................... {
+....................    for (; *s1 == *s2; s1++, s2++)
+....................       if (*s1 == '\0')
+....................          return(0);
+....................    return((*s1 < *s2) ? -1: 1);
+.................... }
+.................... 
+.................... /* standard template:
+....................    int strncmp(const char *s1, const char *s2, size_t n).
+....................    Compares max of n characters (not following 0) from s1 to s2;
+....................    returns same as strcmp */
+.................... 
+.................... signed int strncmp(char *s1, char *s2, size_t n)
+.................... {
+....................    for (; n > 0; s1++, s2++, n--)
+....................       if (*s1 != *s2)
+....................          return((*s1 <*s2) ? -1: 1);
+....................       else if (*s1 == '\0')
+....................          return(0);
+....................    return(0);
+.................... }
+.................... /* standard template:
+....................    int strxfrm(const char *s1, const char *s2, size_t n).
+....................    transforms maximum of n characters from s2 and places them into s1, returns number of chars written ot s1.
+....................    if s1 is NULL and n is 0, then it returns the length of s2.*/
+.................... size_t strxfrm(char *s1, char *s2, size_t n)
+.................... {
+....................    char c;
+....................    size_t n1;
+....................    
+....................    if (!s1 && !n)
+....................       n = -1; //find length
+.................... 
+....................    n1 = 0;
+....................    
+....................    for (; n1 < n; n1++)
+....................    {
+....................       c = *s2++;
+....................       if (!c)
+....................          break;
+....................       if (s1)
+....................          *s1++ = c;
+....................    }
+.................... 
+....................   return(n1);
+.................... }
+.................... 
+.................... 
+.................... 
+.................... 
+.................... 
+.................... /***********************************************************/
+.................... /*Search functions*/
+.................... /* standard template: void *memchr(const char *s, int c).
+....................    Finds first occurrence of c in n characters of s */
+.................... 
+.................... char *memchr(void *s,unsigned int8 c,size_t n)
+.................... {
+....................    char uc;
+....................    char *su;
+....................    uc=c;
+....................    for(su=s;0<n;++su,--n)
+....................       if(*su==uc)
+....................       return su;
+....................    return NULL;
+.................... }
+.................... 
+.................... /* standard template: char *strchr(const char *s, int c).
+....................    Finds first occurrence of c in s */
+.................... 
+.................... char *strchr(char *s, char c)
+.................... {
+....................    for (; *s != c; s++)
+....................       if (*s == '\0')
+....................          return(0);
+....................    return(s);
+.................... }
+.................... /* standard template:
+....................    size_t strcspn(const char *s1, const char *s2).
+....................    Computes length of max initial segment of s1 that
+....................    consists entirely of characters NOT from s2*/
+.................... 
+.................... size_t strcspn(char *s1, char *s2)
+.................... {
+....................    char *sc1, *sc2;
+.................... 
+....................    for (sc1 = s1; *sc1 != 0; sc1++)
+....................       for (sc2 = s2; *sc2 != 0; sc2++)
+....................          if (*sc1 == *sc2)
+....................             return(sc1 - s1);
+....................    return(sc1 - s1);
+.................... }
+.................... /* standard template:
+....................    char *strpbrk(const char *s1, const char *s2).
+....................    Locates first occurence of any character from s2 in s1;
+....................    returns s1 if s2 is empty string */
+.................... 
+.................... char *strpbrk(char *s1, char *s2)
+.................... {
+....................    char *sc1, *sc2;
+.................... 
+....................    for (sc1 = s1; *sc1 != 0; sc1++)
+....................       for (sc2 = s2; *sc2 != 0; sc2++)
+....................          if (*sc1 == *sc2)
+....................             return(sc1);
+....................    return(0);
+.................... }
+.................... 
+.................... 
+.................... /* standard template: char *strrchr(const char *s, int c).
+....................    Finds last occurrence of c in s */
+.................... 
+.................... char *strrchr(char *s, char c)
+.................... {
+....................    char *p;
+.................... 
+....................    for (p = 0; ; s++)
+....................    {
+....................       if (*s == c)
+....................          p = s;
+....................       if (*s == '\0')
+....................          return(p);
+....................    }
+.................... }
+.................... /* computes length of max initial segment of s1 consisting
+....................    entirely of characters from s2 */
+.................... 
+.................... size_t strspn(char *s1, char *s2)
+.................... {
+....................    char *sc1, *sc2;
+.................... 
+....................    for (sc1 = s1; *sc1 != 0; sc1++)
+....................       for (sc2 = s2; ; sc2++)
+....................     if (*sc2 == '\0')
+....................        return(sc1 - s1);
+....................          else if (*sc1 == *sc2)
+....................             break;
+....................    return(sc1 - s1);
+.................... }
+.................... /* standard template:
+....................    char *strstr(const char *s1, const char *s2);
+....................    Locates first occurence of character sequence s2 in s1;
+....................    returns 0 if s2 is empty string
+.................... 
+....................    Uncomment #define FASTER_BUT_MORE_ROM at the top of the
+....................    file to use the faster algorithm */
+.................... char *strstr(char *s1, char *s2)
+.................... {
+....................    char *s, *t;
+.................... 
+....................    #ifdef FASTER_BUT_MORE_ROM
+....................    if (*s2 == '\0')
+....................          return(s1);
+....................    #endif
+.................... 
+....................    while (*s1)
+....................    {
+....................       for(s = s1, t = s2; *t && (*s == *t); ++s, ++t);
+.................... 
+....................       if (*t == '\0')
+....................          return s1;
+....................       ++s1;
+....................       #ifdef FASTER_BUT_MORE_ROM
+....................          while(*s1 != '\0' && *s1 != *s2)
+....................             ++s1;
+....................       #endif
+....................    }
+....................    return 0;
+.................... }
+.................... 
+.................... /* standard template: size_t strlen(const char *s).
+....................    Computes length of s1 (preceding terminating 0) */
+.................... 
+.................... size_t strlen(char *s)
+.................... {
+....................    char *sc;
+.................... 
+....................    for (sc = s; *sc != 0; sc++);
+....................    return(sc - s);
+.................... }
+.................... 
+.................... /* standard template: char *strtok(char *s1, const char *s2).
+.................... 
+....................    Finds next token in s1 delimited by a character from separator
+....................    string s2 (which can be different from call to call).  First call
+....................    starts at beginning of s1 searching for first character NOT
+....................    contained in s2; returns 0 if none is found.
+....................    If one is found, it is the start of first token (return value).
+....................    Function then searches from there for a character contained in s2.
+....................    If none is found, current token extends to end of s1, and subsequent
+....................    searches for a token will return 0.  If one is found, it is
+....................    overwritten by '\0', which terminates current token.  Function saves
+....................    pointer to following character from which next search will start.
+....................    Each subsequent call, with 0 as first argument, starts searching
+....................    from saved pointer */
+.................... 
+.................... char *strtok(char *s1, char *s2)
+.................... {
+....................    char *beg, *end;
+....................    static char *save;
+.................... 
+....................    beg = (s1)? s1: save;
+....................    beg += strspn(beg, s2);
+....................    if (*beg == '\0')
+....................       return(0);
+....................       
+....................    end = strpbrk(beg, s2);
+....................    if (end != '\0')
+....................    {
+....................       *end = '\0';
+....................       end++;
+....................       save = end;
+....................    }
+....................    else
+....................       save = beg + strlen(beg);
+....................    
+....................    return(beg);
+.................... }
+.................... 
+.................... /*****************************************************************/
+.................... /*Miscellaneous functions*/
+.................... /* standard template
+.................... maps error number in errnum to an error message string
+.................... Returns: Pointer to string
+.................... */
+.................... #ifdef _ERRNO
+.................... char * strerror(unsigned int8 errnum)
+.................... {
+.................... static unsigned char s[13];
+.................... switch( errnum)
+.................... {
+.................... case 0:
+....................    strcpy(s,"no errors");
+....................    return s;
+.................... case EDOM :
+....................    strcpy(s,"domain error");
+....................    return s;
+.................... case ERANGE:
+....................    strcpy(s,"range error");
+....................    return s;
+.................... }
+.................... }
+.................... #ENDIF
+.................... 
+.................... /* standard template: size_t stricmp(const char *s1, const char *s2).
+....................    Compares s1 to s2 ignoring case (upper vs. lower) */
+.................... 
+.................... signed int stricmp(char *s1, char *s2)
+.................... {
+....................  for(; *s1==*s2||(isalpha(*s1)&&isalpha(*s2)&&((char)*s1==(char)*s2+(char)32||(char)*s2==(char)*s1+(char)32));
+....................     s1++, s2++)
+....................     if (*s1 == '\0')
+....................        return(0);
+....................  return((*s1 < *s2) ? -1: 1);
+.................... }
+.................... 
+.................... 
+.................... /* standard template: char *strlwr(char *s).
+....................    Replaces uppercase letters by lowercase;
+....................    returns pointer to new string s */
+.................... 
+.................... char *strlwr(char *s)
+.................... {
+....................    char *p;
+.................... 
+....................    for (p = s; *p != '\0'; p++)
+....................       if (*p >= 'A' && *p <='Z')
+....................          *p += 'a' - 'A';
+....................    return(s);
+.................... }
+.................... 
+.................... /* standard template: char *strupr(char *s).
+....................    Replaces lowercase letters by upercase;
+....................    returns pointer to new string s */
+.................... 
+.................... char *strupr(char *s)
+.................... {
+....................    char *p;
+.................... 
+....................    for (p = s; *p != '\0'; p++)
+....................       if (*p >= 'a' && *p <='z')
+....................          *p -= 'a' - 'A';
+....................    return(s);
+.................... }
+.................... 
+.................... 
+.................... /************************************************************/
+.................... 
+.................... 
+.................... #endif
+.................... 
+.................... #ifndef getc
+.................... #define getc getch
+.................... #define getchar getch
+.................... #define puts(s) {printf(s); putchar(13); putchar(10);}
+.................... #define putc putchar
+.................... #endif
+.................... /* maps error number to an error message. Writes a sequence of characters to
+.................... stderr stream thus: if s is not null then string pointed to by s follwed by
+.................... a colon (:) and a space and the appropriate error message returned by strerror
+.................... function with argument errno
+.................... 
+.................... Returns: no value
+.................... */
+.................... 
+.................... #ifdef _ERRNO
+.................... void perror(char *s)
+.................... {
+....................   if(s)
+....................   fprintf(STDERR,"%s: ",s);
+....................   fprintf(STDERR,"%s\r\n",strerror(errno));
+.................... }
+.................... #endif
+.................... #endif
+.................... 
+.................... 
+.................... #FUSES NOWDT, PUT, HS, NOPROTECT, NOLVP
+.................... #USE DELAY(CLOCK=20M)
+*
+00AB:  MOVLW  72
+00AC:  MOVWF  04
+00AD:  BCF    03.7
+00AE:  MOVF   00,W
+00AF:  BTFSC  03.2
+00B0:  GOTO   0BE
+00B1:  MOVLW  06
+00B2:  MOVWF  78
+00B3:  CLRF   77
+00B4:  DECFSZ 77,F
+00B5:  GOTO   0B4
+00B6:  DECFSZ 78,F
+00B7:  GOTO   0B3
+00B8:  MOVLW  7B
+00B9:  MOVWF  77
+00BA:  DECFSZ 77,F
+00BB:  GOTO   0BA
+00BC:  DECFSZ 00,F
+00BD:  GOTO   0B1
+00BE:  RETURN
+.................... #USE i2c(MASTER,SDA=PIN_C4,SCL=PIN_C3,FAST, force_sw)
+*
+0028:  MOVLW  08
+0029:  MOVWF  78
+002A:  NOP
+002B:  BCF    07.3
+002C:  BCF    22.3
+002D:  MOVF   22,W
+002E:  BSF    03.5
+002F:  MOVWF  07
+0030:  NOP
+0031:  RLF    73,F
+0032:  BCF    03.5
+0033:  BCF    07.4
+0034:  BTFSS  03.0
+0035:  GOTO   03C
+0036:  BSF    22.4
+0037:  MOVF   22,W
+0038:  BSF    03.5
+0039:  MOVWF  07
+003A:  GOTO   040
+003B:  BCF    03.5
+003C:  BCF    22.4
+003D:  MOVF   22,W
+003E:  BSF    03.5
+003F:  MOVWF  07
+0040:  NOP
+0041:  BCF    03.5
+0042:  BSF    22.3
+0043:  MOVF   22,W
+0044:  BSF    03.5
+0045:  MOVWF  07
+0046:  BCF    03.5
+0047:  BTFSS  07.3
+0048:  GOTO   047
+0049:  DECFSZ 78,F
+004A:  GOTO   02A
+004B:  NOP
+004C:  BCF    07.3
+004D:  BCF    22.3
+004E:  MOVF   22,W
+004F:  BSF    03.5
+0050:  MOVWF  07
+0051:  NOP
+0052:  BCF    03.5
+0053:  BSF    22.4
+0054:  MOVF   22,W
+0055:  BSF    03.5
+0056:  MOVWF  07
+0057:  NOP
+0058:  NOP
+0059:  BCF    03.5
+005A:  BSF    22.3
+005B:  MOVF   22,W
+005C:  BSF    03.5
+005D:  MOVWF  07
+005E:  BCF    03.5
+005F:  BTFSS  07.3
+0060:  GOTO   05F
+0061:  CLRF   78
+0062:  NOP
+0063:  BTFSC  07.4
+0064:  BSF    78.0
+0065:  BCF    07.3
+0066:  BCF    22.3
+0067:  MOVF   22,W
+0068:  BSF    03.5
+0069:  MOVWF  07
+006A:  BCF    03.5
+006B:  BCF    07.4
+006C:  BCF    22.4
+006D:  MOVF   22,W
+006E:  BSF    03.5
+006F:  MOVWF  07
+0070:  BCF    03.5
+0071:  RETURN
+*
+011B:  MOVLW  08
+011C:  MOVWF  74
+011D:  MOVF   77,W
+011E:  MOVWF  75
+011F:  BSF    22.4
+0120:  MOVF   22,W
+0121:  BSF    03.5
+0122:  MOVWF  07
+0123:  NOP
+0124:  BCF    03.5
+0125:  BSF    22.3
+0126:  MOVF   22,W
+0127:  BSF    03.5
+0128:  MOVWF  07
+0129:  BCF    03.5
+012A:  BTFSS  07.3
+012B:  GOTO   12A
+012C:  BTFSC  07.4
+012D:  BSF    03.0
+012E:  BTFSS  07.4
+012F:  BCF    03.0
+0130:  RLF    78,F
+0131:  NOP
+0132:  BCF    22.3
+0133:  MOVF   22,W
+0134:  BSF    03.5
+0135:  MOVWF  07
+0136:  BCF    03.5
+0137:  BCF    07.3
+0138:  DECFSZ 74,F
+0139:  GOTO   11F
+013A:  BSF    22.4
+013B:  MOVF   22,W
+013C:  BSF    03.5
+013D:  MOVWF  07
+013E:  NOP
+013F:  BCF    03.5
+0140:  BCF    07.4
+0141:  MOVF   75,W
+0142:  BTFSC  03.2
+0143:  GOTO   149
+0144:  BCF    22.4
+0145:  MOVF   22,W
+0146:  BSF    03.5
+0147:  MOVWF  07
+0148:  BCF    03.5
+0149:  NOP
+014A:  BSF    22.3
+014B:  MOVF   22,W
+014C:  BSF    03.5
+014D:  MOVWF  07
+014E:  BCF    03.5
+014F:  BTFSS  07.3
+0150:  GOTO   14F
+0151:  NOP
+0152:  BCF    07.3
+0153:  BCF    22.3
+0154:  MOVF   22,W
+0155:  BSF    03.5
+0156:  MOVWF  07
+0157:  NOP
+0158:  BCF    03.5
+0159:  BCF    07.4
+015A:  BCF    22.4
+015B:  MOVF   22,W
+015C:  BSF    03.5
+015D:  MOVWF  07
+.................... #USE rs232(baud=9600,xmit=PIN_C6,rcv=PIN_C7)
+.................... 
+.................... 
+.................... signed int8 A_data[6];
+.................... signed int8 temp_data[2];
+.................... signed int8 G_data[6];
+.................... signed int16 Xa=0,Ya=0,Za=0;
+.................... signed int16 temp=0;
+.................... signed int16 Xg=0,Yg=0,Zg=0;
+.................... 
+.................... /*
+.................... #define MPU6050_ADDRESS_WRITE    0xD0
+.................... #define MPU6050_ADDRESS_READ     0xD1
+.................... #define XG_OFFS_TC         0x00
+.................... #define YG_OFFS_TC         0x01
+.................... #define ZG_OFFS_TC         0x02
+.................... #define X_FINE_GAIN        0x03
+.................... #define Y_FINE_GAIN        0x04
+.................... #define Z_FINE_GAIN        0x05
+.................... #define XA_OFFS_H          0x06
+.................... #define XA_OFFS_L_TC       0x07
+.................... #define YA_OFFS_H          0x08
+.................... #define YA_OFFS_L_TC       0x09
+.................... #define ZA_OFFS_H          0x0A
+.................... #define ZA_OFFS_L_TC       0x0B
+.................... #define XG_OFFS_USRH       0x13
+.................... #define XG_OFFS_USRL       0x14
+.................... #define YG_OFFS_USRH       0x15
+.................... #define YG_OFFS_USRL       0x16
+.................... #define ZG_OFFS_USRH       0x17
+.................... #define ZG_OFFS_USRL       0x18
+.................... #define SMPLRT_DIV         0x19
+.................... #define CONFIG             0x1A
+.................... #define GYRO_CONFIG        0x1B
+.................... #define ACCEL_CONFIG       0x1C
+.................... #define FF_THR             0x1D
+.................... #define FF_DUR             0x1E
+.................... #define MOT_THR            0x1F
+.................... #define MOT_DUR            0x20
+.................... #define ZRMOT_THR          0x21
+.................... #define ZRMOT_DUR          0x22
+.................... #define FIFO_EN            0x23
+.................... #define I2C_MST_CTRL       0x24
+.................... #define I2C_SLV0_ADDR      0x25
+.................... #define I2C_SLV0_REG       0x26
+.................... #define I2C_SLV0_CTRL      0x27
+.................... #define I2C_SLV1_ADDR      0x28
+.................... #define I2C_SLV1_REG       0x29
+.................... #define I2C_SLV1_CTRL      0x2A
+.................... #define I2C_SLV2_ADDR      0x2B
+.................... #define I2C_SLV2_REG       0x2C
+.................... #define I2C_SLV2_CTRL      0x2D
+.................... #define I2C_SLV3_ADDR      0x2E
+.................... #define I2C_SLV3_REG       0x2F
+.................... #define I2C_SLV3_CTRL      0x30
+.................... #define I2C_SLV4_ADDR      0x31
+.................... #define I2C_SLV4_REG       0x32
+.................... #define I2C_SLV4_DO        0x33
+.................... #define I2C_SLV4_CTRL      0x34
+.................... #define I2C_SLV4_DI        0x35
+.................... #define I2C_MST_STATUS     0x36
+.................... #define INT_PIN_CFG        0x37
+.................... #define INT_ENABLE         0x38
+.................... #define DMP_INT_STATUS     0x39
+.................... #define INT_STATUS         0x3A
+.................... #define ACCEL_XOUT_H       0x3B
+.................... #define ACCEL_XOUT_L       0x3C
+.................... #define ACCEL_YOUT_H       0x3D
+.................... #define ACCEL_YOUT_L       0x3E
+.................... #define ACCEL_ZOUT_H       0x3F
+.................... #define ACCEL_ZOUT_L       0x40
+.................... #define TEMP_OUT_H         0x41
+.................... #define TEMP_OUT_L         0x42
+.................... #define GYRO_XOUT_H        0x43
+.................... #define GYRO_XOUT_L        0x44
+.................... #define GYRO_YOUT_H        0x45
+.................... #define GYRO_YOUT_L        0x46
+.................... #define GYRO_ZOUT_H        0x47
+.................... #define GYRO_ZOUT_L        0x48
+.................... #define EXT_SENS_DATA_00   0x49
+.................... #define EXT_SENS_DATA_01   0x4A
+.................... #define EXT_SENS_DATA_02   0x4B
+.................... #define EXT_SENS_DATA_03   0x4C
+.................... #define EXT_SENS_DATA_04   0x4D
+.................... #define EXT_SENS_DATA_05   0x4E
+.................... #define EXT_SENS_DATA_06   0x4F
+.................... #define EXT_SENS_DATA_07   0x50
+.................... #define EXT_SENS_DATA_08   0x51
+.................... #define EXT_SENS_DATA_09   0x52
+.................... #define EXT_SENS_DATA_10   0x53
+.................... #define EXT_SENS_DATA_11   0x54
+.................... #define EXT_SENS_DATA_12   0x55
+.................... #define EXT_SENS_DATA_13   0x56
+.................... #define EXT_SENS_DATA_14   0x57
+.................... #define EXT_SENS_DATA_15   0x58
+.................... #define EXT_SENS_DATA_16   0x59
+.................... #define EXT_SENS_DATA_17   0x5A
+.................... #define EXT_SENS_DATA_18   0x5B
+.................... #define EXT_SENS_DATA_19   0x5C
+.................... #define EXT_SENS_DATA_20   0x5D
+.................... #define EXT_SENS_DATA_21   0x5E
+.................... #define EXT_SENS_DATA_22   0x5F
+.................... #define EXT_SENS_DATA_23   0x60
+.................... #define MOT_DETECT_STATUS  0x61
+.................... #define I2C_SLV0_DO        0x63
+.................... #define I2C_SLV1_DO        0x64
+.................... #define I2C_SLV2_DO        0x65
+.................... #define I2C_SLV3_DO        0x66
+.................... #define I2C_MST_DELAY_CTRL 0x67
+.................... #define SIGNAL_PATH_RESET  0x68
+.................... #define MOT_DETECT_CTRL    0x69
+.................... #define USER_CTRL          0x6A
+.................... #define PWR_MGMT_1         0x6B
+.................... #define PWR_MGMT_2         0x6C
+.................... #define BANK_SEL           0x6D
+.................... #define MEM_START_ADDR     0x6E
+.................... #define MEM_R_W            0x6F
+.................... #define DMP_CFG_1          0x70
+.................... #define DMP_CFG_2          0x71
+.................... #define FIFO_COUNTH        0x72
+.................... #define FIFO_COUNTL        0x73
+.................... #define FIFO_R_W           0x74
+.................... #define WHO_AM_I           0x75
+.................... 
+.................... 
+.................... 
+.................... 
+.................... void MPU6050_Init()
+.................... {       
+....................  i2c_init(true);
+....................  i2c_init(100000);
+....................  // sample rate
+....................  i2c_start();
+....................  
+....................  if(i2c_write(0xD0) == 1){
+....................  puts("address failed (init)");
+....................  }
+....................  if(i2c_write(SMPLRT_DIV) == 1){
+....................  puts("write reg1 failed (init)");
+....................  } 
+....................  if( i2c_write(0x07) == 1){
+....................  puts("write reg1 data failed (init)");
+....................  }
+....................  i2c_stop();
+....................  
+....................  //clk source
+....................  i2c_start();
+....................  i2c_write(MPU6050_ADDRESS_WRITE);
+....................  i2c_write(PWR_MGMT_1);
+....................  i2c_write(0x01);
+....................  i2c_stop();
+....................  
+....................  //DLPF
+....................  i2c_start();
+....................  i2c_write(MPU6050_ADDRESS_WRITE);
+....................  i2c_write(CONFIG);
+....................  i2c_write(0x00);
+....................  i2c_stop();
+....................  
+....................  //ACCEL (FSR= +-2g)
+....................  i2c_start();
+....................  i2c_write(MPU6050_ADDRESS_WRITE);
+....................  i2c_write(ACCEL_CONFIG);
+....................  i2c_write(0x00);
+....................  i2c_stop();
+....................  
+....................  //GYRO (FSR= +-2000d/s)
+....................  i2c_start();
+....................  i2c_write(MPU6050_ADDRESS_WRITE);
+....................  i2c_write(GYRO_CONFIG);
+....................  i2c_write(0x18);
+....................  i2c_stop();
+....................  
+....................  //Enable Data Ready Interrupts
+....................  i2c_start();
+....................  i2c_write(MPU6050_ADDRESS_WRITE);
+....................  i2c_write(INT_ENABLE);
+....................  i2c_write(0x01);
+....................  i2c_stop();
+.................... }
+.................... 
+.................... void MPU6050_Read()
+.................... {
+....................    char buffer[40];
+....................    int Ax, Ay, Az, Gx, Gy, Gz, T;
+....................    i2c_start();
+....................    i2c_write(MPU6050_ADDRESS_READ);
+....................    i2c_write(ACCEL_XOUT_H);
+....................    i2c_start();
+....................    i2c_write(MPU6050_ADDRESS_READ);
+....................    
+....................    Ax = (i2c_read(0)<<8) | i2c_read(0);
+....................    Ay = (I2C_Read(0)<<8) | I2C_Read(0);
+....................    Az = (I2C_Read(0)<<8) | I2C_Read(0);
+....................    T  = (I2C_Read(0)<<8) | I2C_Read(0);
+....................    Gx = (I2C_Read(0)<<8) | I2C_Read(0);
+....................    Gy = (I2C_Read(0)<<8) | I2C_Read(0);
+....................    Gz = (I2C_Read(0)<<8) | I2C_Read(1);
+....................    i2c_stop();
+....................    
+....................    sprintf(buffer,"Ax = %d    ",Ax);
+....................    puts(buffer);
+....................    /*
+....................    sprintf(buffer,"Ay = %d    ",Ay);
+....................    puts(buffer);
+....................    
+....................    sprintf(buffer,"Az = %d    ",Az);
+....................    puts(buffer);
+....................    
+....................    sprintf(buffer,"T = %d    ",T);
+....................    puts(buffer);
+....................    
+....................    sprintf(buffer,"Gx = %d    ",Gx);
+....................    puts(buffer);
+....................    
+....................    sprintf(buffer,"Gy = %d    ",Gy);
+....................    puts(buffer);
+....................    
+....................    sprintf(buffer,"Gz = %d    ",Gz);
+....................    puts(buffer);
+.................... }
+.................... */
+.................... 
+.................... #define W_DATA         0xD0
+.................... #define R_DATA         0xD1
+.................... #define PWR_MGMT_1     0x6B
+.................... #define PWR_MGMT_2     0x6C
+.................... #define SMPRT_DIV      0x19
+.................... #define CONFIG_R       0x1A
+.................... #define GYRO_CONFIG    0x1B
+.................... #define ACCEL_CONFIG   0x1C
+.................... #define ACCEL_XOUT_H   0x3B
+.................... #define ACCEL_XOUT_L   0x3C
+.................... #define ACCEL_YOUT_H   0x3D
+.................... #define ACCEL_YOUT_L   0x3E
+.................... #define ACCEL_ZOUT_H   0x3F
+.................... #define ACCEL_ZOUT_L   0x40
+.................... #define TEMP_OUT_H     0x41
+.................... #define TEMP_OUT_L     0x42
+.................... #define GYRO_XOUT_H    0x43
+.................... #define GYRO_XOUT_L    0x44
+.................... #define GYRO_YOUT_H    0x45
+.................... #define GYRO_YOUT_L    0x46
+.................... #define GYRO_ZOUT_H    0x47
+.................... #define GYRO_ZOUT_L    0x48
+.................... 
+.................... void mpu6050_write(int add, int data)
+.................... {
+....................          i2c_start();
+*
+0072:  BSF    22.4
+0073:  MOVF   22,W
+0074:  BSF    03.5
+0075:  MOVWF  07
+0076:  NOP
+0077:  BCF    03.5
+0078:  BSF    22.3
+0079:  MOVF   22,W
+007A:  BSF    03.5
+007B:  MOVWF  07
+007C:  NOP
+007D:  BCF    03.5
+007E:  BCF    07.4
+007F:  BCF    22.4
+0080:  MOVF   22,W
+0081:  BSF    03.5
+0082:  MOVWF  07
+0083:  NOP
+0084:  BCF    03.5
+0085:  BCF    07.3
+0086:  BCF    22.3
+0087:  MOVF   22,W
+0088:  BSF    03.5
+0089:  MOVWF  07
+....................          i2c_write(W_DATA);
+008A:  MOVLW  D0
+008B:  MOVWF  73
+008C:  BCF    03.5
+008D:  CALL   028
+....................          i2c_write(add);
+008E:  MOVF   71,W
+008F:  MOVWF  73
+0090:  CALL   028
+....................          i2c_write(data);
+0091:  MOVF   72,W
+0092:  MOVWF  73
+0093:  CALL   028
+....................          i2c_stop();
+0094:  BCF    22.4
+0095:  MOVF   22,W
+0096:  BSF    03.5
+0097:  MOVWF  07
+0098:  NOP
+0099:  BCF    03.5
+009A:  BSF    22.3
+009B:  MOVF   22,W
+009C:  BSF    03.5
+009D:  MOVWF  07
+009E:  BCF    03.5
+009F:  BTFSS  07.3
+00A0:  GOTO   09F
+00A1:  NOP
+00A2:  GOTO   0A3
+00A3:  NOP
+00A4:  BSF    22.4
+00A5:  MOVF   22,W
+00A6:  BSF    03.5
+00A7:  MOVWF  07
+00A8:  NOP
+00A9:  BCF    03.5
+00AA:  RETURN
+....................  
+.................... }
+....................       
+.................... int16 mpu6050_read(int add){
+....................          int retval;
+....................          i2c_start();
+*
+00DD:  BSF    22.4
+00DE:  MOVF   22,W
+00DF:  BSF    03.5
+00E0:  MOVWF  07
+00E1:  NOP
+00E2:  BCF    03.5
+00E3:  BSF    22.3
+00E4:  MOVF   22,W
+00E5:  BSF    03.5
+00E6:  MOVWF  07
+00E7:  NOP
+00E8:  BCF    03.5
+00E9:  BCF    07.4
+00EA:  BCF    22.4
+00EB:  MOVF   22,W
+00EC:  BSF    03.5
+00ED:  MOVWF  07
+00EE:  NOP
+00EF:  BCF    03.5
+00F0:  BCF    07.3
+00F1:  BCF    22.3
+00F2:  MOVF   22,W
+00F3:  BSF    03.5
+00F4:  MOVWF  07
+....................          i2c_write(W_DATA);
+00F5:  MOVLW  D0
+00F6:  MOVWF  73
+00F7:  BCF    03.5
+00F8:  CALL   028
+....................          i2c_write(add);
+00F9:  MOVF   71,W
+00FA:  MOVWF  73
+00FB:  CALL   028
+....................          i2c_start();
+00FC:  BSF    22.4
+00FD:  MOVF   22,W
+00FE:  BSF    03.5
+00FF:  MOVWF  07
+0100:  NOP
+0101:  BCF    03.5
+0102:  BSF    22.3
+0103:  MOVF   22,W
+0104:  BSF    03.5
+0105:  MOVWF  07
+0106:  NOP
+0107:  BCF    03.5
+0108:  BTFSS  07.3
+0109:  GOTO   108
+010A:  BCF    07.4
+010B:  BCF    22.4
+010C:  MOVF   22,W
+010D:  BSF    03.5
+010E:  MOVWF  07
+010F:  NOP
+0110:  BCF    03.5
+0111:  BCF    07.3
+0112:  BCF    22.3
+0113:  MOVF   22,W
+0114:  BSF    03.5
+0115:  MOVWF  07
+....................          i2c_write(R_DATA);
+0116:  MOVLW  D1
+0117:  MOVWF  73
+0118:  BCF    03.5
+0119:  CALL   028
+....................          retval=i2c_read(0);
+011A:  CLRF   77
+*
+015E:  MOVF   78,W
+015F:  MOVWF  72
+....................          i2c_stop();
+0160:  BCF    03.5
+0161:  BCF    22.4
+0162:  MOVF   22,W
+0163:  BSF    03.5
+0164:  MOVWF  07
+0165:  NOP
+0166:  BCF    03.5
+0167:  BSF    22.3
+0168:  MOVF   22,W
+0169:  BSF    03.5
+016A:  MOVWF  07
+016B:  BCF    03.5
+016C:  BTFSS  07.3
+016D:  GOTO   16C
+016E:  NOP
+016F:  GOTO   170
+0170:  NOP
+0171:  BSF    22.4
+0172:  MOVF   22,W
+0173:  BSF    03.5
+0174:  MOVWF  07
+0175:  NOP
+....................          return retval;
+0176:  CLRF   7A
+0177:  MOVF   72,W
+0178:  MOVWF  78
+0179:  MOVF   7A,W
+017A:  MOVWF  79
+017B:  BCF    03.5
+017C:  RETURN
+.................... }
+....................  
+.................... void mpu6050_init(){
+....................          mpu6050_write(PWR_MGMT_1,  0x80);
+*
+00BF:  MOVLW  6B
+00C0:  MOVWF  71
+00C1:  MOVLW  80
+00C2:  MOVWF  72
+00C3:  CALL   072
+....................          delay_ms(100);
+00C4:  MOVLW  64
+00C5:  MOVWF  72
+00C6:  CALL   0AB
+....................          mpu6050_write(PWR_MGMT_1,  0x00);
+00C7:  MOVLW  6B
+00C8:  MOVWF  71
+00C9:  CLRF   72
+00CA:  CALL   072
+....................          delay_ms(100);
+00CB:  MOVLW  64
+00CC:  MOVWF  72
+00CD:  CALL   0AB
+....................          mpu6050_write(CONFIG_R,    0x01);
+00CE:  MOVLW  1A
+00CF:  MOVWF  71
+00D0:  MOVLW  01
+00D1:  MOVWF  72
+00D2:  CALL   072
+....................          delay_ms(10);
+00D3:  MOVLW  0A
+00D4:  MOVWF  72
+00D5:  CALL   0AB
+....................          mpu6050_write(GYRO_CONFIG, 0x00);
+00D6:  MOVLW  1B
+00D7:  MOVWF  71
+00D8:  CLRF   72
+00D9:  CALL   072
+00DA:  BCF    0A.3
+00DB:  BCF    0A.4
+00DC:  GOTO   560 (RETURN)
+.................... }
+.................... 
+.................... void main()
+*
+0520:  MOVF   03,W
+0521:  ANDLW  1F
+0522:  MOVWF  03
+0523:  MOVLW  FF
+0524:  MOVWF  22
+0525:  BSF    03.5
+0526:  BSF    03.6
+0527:  BSF    07.3
+0528:  MOVLW  08
+0529:  BCF    03.6
+052A:  MOVWF  19
+052B:  MOVLW  02
+052C:  MOVWF  1A
+052D:  MOVLW  A6
+052E:  MOVWF  18
+052F:  MOVLW  90
+0530:  BCF    03.5
+0531:  MOVWF  18
+0532:  CLRF   32
+0533:  CLRF   31
+0534:  CLRF   34
+0535:  CLRF   33
+0536:  CLRF   36
+0537:  CLRF   35
+0538:  CLRF   38
+0539:  CLRF   37
+053A:  CLRF   3A
+053B:  CLRF   39
+053C:  CLRF   3C
+053D:  CLRF   3B
+053E:  CLRF   3E
+053F:  CLRF   3D
+0540:  CLRF   40
+0541:  CLRF   3F
+0542:  BSF    03.5
+0543:  BSF    03.6
+0544:  MOVF   09,W
+0545:  ANDLW  C0
+0546:  MOVWF  09
+0547:  BCF    03.6
+0548:  BCF    1F.4
+0549:  BCF    1F.5
+054A:  MOVLW  00
+054B:  BSF    03.6
+054C:  MOVWF  08
+054D:  BCF    03.5
+054E:  CLRF   07
+054F:  CLRF   08
+0550:  CLRF   09
+0551:  BCF    03.7
+.................... {
+....................      char buffer[48];
+....................        set_tris_d(0x00);
+*
+0555:  MOVLW  00
+0556:  BSF    03.5
+0557:  MOVWF  08
+....................        set_tris_c(0x00);
+0558:  MOVWF  07
+0559:  BCF    03.5
+055A:  MOVWF  22
+....................        output_d(0x00);
+055B:  BSF    03.5
+055C:  CLRF   08
+055D:  BCF    03.5
+055E:  CLRF   08
+....................        mpu6050_init();
+055F:  GOTO   0BF
+....................        delay_ms(2000);
+0560:  MOVLW  08
+0561:  MOVWF  71
+0562:  MOVLW  FA
+0563:  MOVWF  72
+0564:  CALL   0AB
+0565:  DECFSZ 71,F
+0566:  GOTO   562
+.................... 
+....................       while(1)
+....................       {
+....................       output_low(PIN_D3);
+0567:  BSF    03.5
+0568:  BCF    08.3
+0569:  BCF    03.5
+056A:  BCF    08.3
+....................    A_data[0]=mpu6050_read(0x3B); //Read X axis(LSB)
+056B:  MOVLW  3B
+056C:  MOVWF  71
+056D:  CALL   0DD
+056E:  MOVF   78,W
+056F:  MOVWF  23
+....................    A_data[1]=mpu6050_read(0x3C); //Read X axis(MSB)
+0570:  MOVLW  3C
+0571:  MOVWF  71
+0572:  CALL   0DD
+0573:  MOVF   78,W
+0574:  MOVWF  24
+....................    A_data[2]=mpu6050_read(0x3D); //Read Y axis(LSB)
+0575:  MOVLW  3D
+0576:  MOVWF  71
+0577:  CALL   0DD
+0578:  MOVF   78,W
+0579:  MOVWF  25
+....................    A_data[3]=mpu6050_read(0x3E); //Read Y axis(MSB)
+057A:  MOVLW  3E
+057B:  MOVWF  71
+057C:  CALL   0DD
+057D:  MOVF   78,W
+057E:  MOVWF  26
+....................    A_data[4]=mpu6050_read(0x3F); //Read Z axis(LSB)
+057F:  MOVLW  3F
+0580:  MOVWF  71
+0581:  CALL   0DD
+0582:  MOVF   78,W
+0583:  MOVWF  27
+....................    A_data[5]=mpu6050_read(0x40); //Read Z axis(MSB)
+0584:  MOVLW  40
+0585:  MOVWF  71
+0586:  CALL   0DD
+0587:  MOVF   78,W
+0588:  MOVWF  28
+....................     
+....................    temp_data[0]=mpu6050_read(0x41);
+0589:  MOVLW  41
+058A:  MOVWF  71
+058B:  CALL   0DD
+058C:  MOVF   78,W
+058D:  MOVWF  29
+....................    temp_data[1]=mpu6050_read(0x42);
+058E:  MOVLW  42
+058F:  MOVWF  71
+0590:  CALL   0DD
+0591:  MOVF   78,W
+0592:  MOVWF  2A
+....................     
+....................    G_data[0]=mpu6050_read(0x43); //Read X axis(LSB)
+0593:  MOVLW  43
+0594:  MOVWF  71
+0595:  CALL   0DD
+0596:  MOVF   78,W
+0597:  MOVWF  2B
+....................    G_data[1]=mpu6050_read(0x44); //Read X axis(MSB)
+0598:  MOVLW  44
+0599:  MOVWF  71
+059A:  CALL   0DD
+059B:  MOVF   78,W
+059C:  MOVWF  2C
+....................    G_data[2]=mpu6050_read(0x45); //Read Y axis(LSB)
+059D:  MOVLW  45
+059E:  MOVWF  71
+059F:  CALL   0DD
+05A0:  MOVF   78,W
+05A1:  MOVWF  2D
+....................    G_data[3]=mpu6050_read(0x46); //Read Y axis(MSB)
+05A2:  MOVLW  46
+05A3:  MOVWF  71
+05A4:  CALL   0DD
+05A5:  MOVF   78,W
+05A6:  MOVWF  2E
+....................    G_data[4]=mpu6050_read(0x47); //Read Z axis(LSB)
+05A7:  MOVLW  47
+05A8:  MOVWF  71
+05A9:  CALL   0DD
+05AA:  MOVF   78,W
+05AB:  MOVWF  2F
+....................    G_data[5]=mpu6050_read(0x48); //Read Z axis(MSB)
+05AC:  MOVLW  48
+05AD:  MOVWF  71
+05AE:  CALL   0DD
+05AF:  MOVF   78,W
+05B0:  MOVWF  30
+....................     
+....................    Xa=make16(A_data[0],A_data[1]);
+05B1:  MOVF   23,W
+05B2:  MOVWF  32
+05B3:  MOVF   24,W
+05B4:  MOVWF  31
+....................    Ya=make16(A_data[2],A_data[3]);
+05B5:  MOVF   25,W
+05B6:  MOVWF  34
+05B7:  MOVF   26,W
+05B8:  MOVWF  33
+....................    Za=make16(A_data[4],A_data[5]);
+05B9:  MOVF   27,W
+05BA:  MOVWF  36
+05BB:  MOVF   28,W
+05BC:  MOVWF  35
+....................     
+....................    temp=make16(temp_data[0],temp_data[1]);
+05BD:  MOVF   29,W
+05BE:  MOVWF  38
+05BF:  MOVF   2A,W
+05C0:  MOVWF  37
+....................    temp=temp/340 + 36.53;
+05C1:  MOVF   38,W
+05C2:  MOVWF  72
+05C3:  MOVF   37,W
+05C4:  MOVWF  71
+05C5:  MOVLW  01
+05C6:  MOVWF  74
+05C7:  MOVLW  54
+05C8:  MOVWF  73
+05C9:  GOTO   17D
+05CA:  MOVF   79,W
+05CB:  MOVWF  72
+05CC:  MOVF   78,W
+05CD:  MOVWF  71
+05CE:  MOVF   79,W
+05CF:  MOVWF  74
+05D0:  MOVF   78,W
+05D1:  MOVWF  73
+05D2:  GOTO   1BD
+05D3:  BCF    03.1
+05D4:  MOVF   7A,W
+05D5:  MOVWF  76
+05D6:  MOVF   79,W
+05D7:  MOVWF  75
+05D8:  MOVF   78,W
+05D9:  MOVWF  74
+05DA:  MOVF   77,W
+05DB:  MOVWF  73
+05DC:  MOVLW  B8
+05DD:  MOVWF  7E
+05DE:  MOVLW  1E
+05DF:  MOVWF  7D
+05E0:  MOVLW  12
+05E1:  MOVWF  7C
+05E2:  MOVLW  84
+05E3:  MOVWF  7B
+05E4:  GOTO   1E4
+05E5:  MOVF   7A,W
+05E6:  MOVWF  74
+05E7:  MOVF   79,W
+05E8:  MOVWF  73
+05E9:  MOVF   78,W
+05EA:  MOVWF  72
+05EB:  MOVF   77,W
+05EC:  MOVWF  71
+05ED:  GOTO   329
+05EE:  MOVF   79,W
+05EF:  MOVWF  38
+05F0:  MOVF   78,W
+05F1:  MOVWF  37
+....................   
+....................    Xg=make16(G_data[0],G_data[1]);
+05F2:  MOVF   2B,W
+05F3:  MOVWF  3A
+05F4:  MOVF   2C,W
+05F5:  MOVWF  39
+....................    Yg=make16(G_data[2],G_data[3]);
+05F6:  MOVF   2D,W
+05F7:  MOVWF  3C
+05F8:  MOVF   2E,W
+05F9:  MOVWF  3B
+....................    Zg=make16(G_data[4],G_data[5]);
+05FA:  MOVF   2F,W
+05FB:  MOVWF  3E
+05FC:  MOVF   30,W
+05FD:  MOVWF  3D
+....................    
+....................    printf("Xa = %ld   ",Xa);
+05FE:  MOVLW  04
+05FF:  BSF    03.6
+0600:  MOVWF  0D
+0601:  MOVLW  00
+0602:  MOVWF  0F
+0603:  BCF    03.0
+0604:  MOVLW  05
+0605:  MOVWF  71
+0606:  BCF    03.6
+0607:  CALL   34A
+0608:  MOVLW  10
+0609:  MOVWF  04
+060A:  MOVF   32,W
+060B:  MOVWF  72
+060C:  MOVF   31,W
+060D:  MOVWF  71
+060E:  CALL   3A2
+060F:  MOVLW  20
+0610:  BTFSS  0C.4
+0611:  GOTO   610
+0612:  MOVWF  19
+0613:  MOVLW  20
+0614:  BTFSS  0C.4
+0615:  GOTO   614
+0616:  MOVWF  19
+0617:  MOVLW  20
+0618:  BTFSS  0C.4
+0619:  GOTO   618
+061A:  MOVWF  19
+....................    printf("Ya = %ld   ",Ya);
+061B:  MOVLW  0A
+061C:  BSF    03.6
+061D:  MOVWF  0D
+061E:  MOVLW  00
+061F:  MOVWF  0F
+0620:  BCF    03.0
+0621:  MOVLW  05
+0622:  MOVWF  71
+0623:  BCF    03.6
+0624:  CALL   34A
+0625:  MOVLW  10
+0626:  MOVWF  04
+0627:  MOVF   34,W
+0628:  MOVWF  72
+0629:  MOVF   33,W
+062A:  MOVWF  71
+062B:  CALL   3A2
+062C:  MOVLW  20
+062D:  BTFSS  0C.4
+062E:  GOTO   62D
+062F:  MOVWF  19
+0630:  MOVLW  20
+0631:  BTFSS  0C.4
+0632:  GOTO   631
+0633:  MOVWF  19
+0634:  MOVLW  20
+0635:  BTFSS  0C.4
+0636:  GOTO   635
+0637:  MOVWF  19
+....................    sprintf(buffer,"Za = %ld   ",Za);
+0638:  CLRF   40
+0639:  MOVLW  41
+063A:  MOVWF  3F
+063B:  MOVLW  10
+063C:  BSF    03.6
+063D:  MOVWF  0D
+063E:  MOVLW  00
+063F:  MOVWF  0F
+0640:  BCF    03.0
+0641:  MOVLW  05
+0642:  MOVWF  71
+0643:  BCF    03.6
+0644:  CALL   42B
+0645:  MOVLW  10
+0646:  MOVWF  04
+0647:  MOVF   36,W
+0648:  MOVWF  72
+0649:  MOVF   35,W
+064A:  MOVWF  71
+064B:  CALL   485
+064C:  MOVLW  20
+064D:  BSF    03.5
+064E:  MOVWF  27
+064F:  BCF    03.5
+0650:  CALL   41C
+0651:  MOVLW  20
+0652:  BSF    03.5
+0653:  MOVWF  27
+0654:  BCF    03.5
+0655:  CALL   41C
+0656:  MOVLW  20
+0657:  BSF    03.5
+0658:  MOVWF  27
+0659:  BCF    03.5
+065A:  CALL   41C
+....................    puts(buffer);
+065B:  MOVLW  41
+065C:  MOVWF  04
+065D:  BCF    03.7
+065E:  CALL   509
+065F:  MOVLW  0D
+0660:  BTFSS  0C.4
+0661:  GOTO   660
+0662:  MOVWF  19
+0663:  MOVLW  0A
+0664:  BTFSS  0C.4
+0665:  GOTO   664
+0666:  MOVWF  19
+....................    
+....................    printf("Xg = %ld   ",Xg);
+0667:  MOVLW  16
+0668:  BSF    03.6
+0669:  MOVWF  0D
+066A:  MOVLW  00
+066B:  MOVWF  0F
+066C:  BCF    03.0
+066D:  MOVLW  05
+066E:  MOVWF  71
+066F:  BCF    03.6
+0670:  CALL   34A
+0671:  MOVLW  10
+0672:  MOVWF  04
+0673:  MOVF   3A,W
+0674:  MOVWF  72
+0675:  MOVF   39,W
+0676:  MOVWF  71
+0677:  CALL   3A2
+0678:  MOVLW  20
+0679:  BTFSS  0C.4
+067A:  GOTO   679
+067B:  MOVWF  19
+067C:  MOVLW  20
+067D:  BTFSS  0C.4
+067E:  GOTO   67D
+067F:  MOVWF  19
+0680:  MOVLW  20
+0681:  BTFSS  0C.4
+0682:  GOTO   681
+0683:  MOVWF  19
+....................    printf("Yg = %ld   ",Yg);
+0684:  MOVLW  1C
+0685:  BSF    03.6
+0686:  MOVWF  0D
+0687:  MOVLW  00
+0688:  MOVWF  0F
+0689:  BCF    03.0
+068A:  MOVLW  05
+068B:  MOVWF  71
+068C:  BCF    03.6
+068D:  CALL   34A
+068E:  MOVLW  10
+068F:  MOVWF  04
+0690:  MOVF   3C,W
+0691:  MOVWF  72
+0692:  MOVF   3B,W
+0693:  MOVWF  71
+0694:  CALL   3A2
+0695:  MOVLW  20
+0696:  BTFSS  0C.4
+0697:  GOTO   696
+0698:  MOVWF  19
+0699:  MOVLW  20
+069A:  BTFSS  0C.4
+069B:  GOTO   69A
+069C:  MOVWF  19
+069D:  MOVLW  20
+069E:  BTFSS  0C.4
+069F:  GOTO   69E
+06A0:  MOVWF  19
+....................    sprintf(buffer,"Zg = %ld   ",Zg);
+06A1:  CLRF   40
+06A2:  MOVLW  41
+06A3:  MOVWF  3F
+06A4:  MOVLW  22
+06A5:  BSF    03.6
+06A6:  MOVWF  0D
+06A7:  MOVLW  00
+06A8:  MOVWF  0F
+06A9:  BCF    03.0
+06AA:  MOVLW  05
+06AB:  MOVWF  71
+06AC:  BCF    03.6
+06AD:  CALL   42B
+06AE:  MOVLW  10
+06AF:  MOVWF  04
+06B0:  MOVF   3E,W
+06B1:  MOVWF  72
+06B2:  MOVF   3D,W
+06B3:  MOVWF  71
+06B4:  CALL   485
+06B5:  MOVLW  20
+06B6:  BSF    03.5
+06B7:  MOVWF  27
+06B8:  BCF    03.5
+06B9:  CALL   41C
+06BA:  MOVLW  20
+06BB:  BSF    03.5
+06BC:  MOVWF  27
+06BD:  BCF    03.5
+06BE:  CALL   41C
+06BF:  MOVLW  20
+06C0:  BSF    03.5
+06C1:  MOVWF  27
+06C2:  BCF    03.5
+06C3:  CALL   41C
+....................    puts(buffer);
+06C4:  MOVLW  41
+06C5:  MOVWF  04
+06C6:  BCF    03.7
+06C7:  CALL   509
+06C8:  MOVLW  0D
+06C9:  BTFSS  0C.4
+06CA:  GOTO   6C9
+06CB:  MOVWF  19
+06CC:  MOVLW  0A
+06CD:  BTFSS  0C.4
+06CE:  GOTO   6CD
+06CF:  MOVWF  19
+....................    output_high(PIN_D3);
+06D0:  BSF    03.5
+06D1:  BCF    08.3
+06D2:  BCF    03.5
+06D3:  BSF    08.3
+....................    delay_ms(30);
+06D4:  MOVLW  1E
+06D5:  MOVWF  72
+06D6:  CALL   0AB
+06D7:  GOTO   567
+....................       }
+.................... }
+06D8:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

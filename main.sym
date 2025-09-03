@@ -1,0 +1,159 @@
+004-005 @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2_LOW
+01B     CCP_2
+01C     CCP_2_HIGH
+020-021 strtok.save
+022     @TRIS_C
+023-028 A_data
+029-02A temp_data
+02B-030 G_data
+031-032 Xa
+033-034 Ya
+035-036 Za
+037-038 temp
+039-03A Xg
+03B-03C Yg
+03D-03E Zg
+03F-040 @sprintf_string
+041-070 MAIN.buffer
+041-044 atan2.y
+045-048 atan2.x
+049-04C atan2.z
+04D.0   atan2.sign
+04E     atan2.quad
+071     @PSTRINGCN7_9600_62_63.P1
+071     mpu6050_write.add
+071     @PSTRINGCN7_984.P1
+071-072 @PRINTF_LD_984.P2
+071     mpu6050_read.add
+071-074 @SFTOI.P1
+071-072 @PRINTF_LD_9600_62_63.P2
+071-072 @DIVS1616.P3
+071     MAIN.@SCRATCH1
+071     @PSTRINGR_1.@SCRATCH1
+072     mpu6050_write.data
+072     mpu6050_read.retval
+072     @delay_ms1.P1
+072     MAIN.@SCRATCH2
+072     @PSTRINGCN7_9600_62_63.@SCRATCH1
+072     @PSTRINGCN7_984.@SCRATCH1
+072     @PSTRINGR_1.@SCRATCH2
+073-074 @DIVS1616.P1
+073-074 @SITOF.P2
+073     @I2C_WRITE_129.P3
+073-076 @ADDFF.P4
+073     @I2C_READ_129.P5
+073     @PSTRINGCN7_9600_62_63.@SCRATCH2
+073     @PSTRINGCN7_984.@SCRATCH2
+074     @I2C_READ_129.@SCRATCH1
+074     @PSTRINGCN7_9600_62_63.@SCRATCH3
+074     @PSTRINGCN7_984.@SCRATCH3
+075     @I2C_READ_129.@SCRATCH2
+075     @DIVS1616.@SCRATCH1
+075     @PSTRINGCN7_9600_62_63.@SCRATCH4
+075     @PSTRINGCN7_984.@SCRATCH4
+076     @DIVS1616.@SCRATCH2
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B-07E @ADDFF.P1
+0A0     @ADDFF.@SCRATCH1
+0A0     @PRINTF_LD_9600_62_63.@SCRATCH1
+0A0     @PRINTF_LD_984.@SCRATCH1
+0A1     @ADDFF.@SCRATCH2
+0A1     @PRINTF_LD_9600_62_63.@SCRATCH2
+0A1     @PRINTF_LD_984.@SCRATCH2
+0A2     @ADDFF.@SCRATCH3
+0A2     @PRINTF_LD_9600_62_63.@SCRATCH3
+0A2     @PRINTF_LD_984.@SCRATCH3
+0A3     @ADDFF.@SCRATCH4
+0A3     @PRINTF_LD_9600_62_63.@SCRATCH4
+0A3     @PRINTF_LD_984.@SCRATCH4
+0A4     @ADDFF.@SCRATCH5
+0A4     @PRINTF_LD_9600_62_63.@SCRATCH5
+0A4     @PRINTF_LD_984.@SCRATCH5
+0A5     @ADDFF.@SCRATCH6
+0A5     @PRINTF_LD_9600_62_63.@SCRATCH6
+0A5     @PRINTF_LD_984.@SCRATCH6
+0A6     @ADDFF.@SCRATCH7
+0A6     @PRINTF_LD_9600_62_63.@SCRATCH7
+0A6     @PRINTF_LD_984.@SCRATCH7
+0A7     @SPRINTF.P1
+0A7     @ADDFF.@SCRATCH8
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @READ_PROGRAM_MEMORY8.P1
+10D-10E @WRITE_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @const976.call
+00000A  @const981.call
+000010  @const982.call
+000016  @const991.call
+00001C  @const992.call
+000022  @const993.call
+000028  @I2C_WRITE_129
+000072  mpu6050_write
+0000AB  @delay_ms1
+0000BF  mpu6050_init
+0000DD  mpu6050_read
+00011B  @I2C_READ_129
+00017D  @DIVS1616
+0001BD  @SITOF
+0001E4  @ADDFF
+000329  @SFTOI
+00034A  @PSTRINGCN7_9600_62_63
+0003A2  @PRINTF_LD_9600_62_63
+00041C  @SPRINTF
+00042B  @PSTRINGCN7_984
+000485  @PRINTF_LD_984
+000509  @PSTRINGR_1
+000520  MAIN
+000520  @cinit1
+000551  @cinit2
+
+Project Directory:
+    D:\PIC proj\b;ink_css\
+
+Project Files:
+    main.c                                                  [15-Dec-23 12:12  CRC=8D61DA84]
+    C:\Program Files (x86)\PICC\Devices\16F887.H            [07-Mar-23 19:19  CRC=A824942D]
+    C:\Program Files (x86)\PICC\Drivers\string.h            [06-Apr-20 07:43  CRC=B1605627]
+    C:\Program Files (x86)\PICC\Drivers\stddef.h            [30-Jan-19 11:26  CRC=897CEC6C]
+    C:\Program Files (x86)\PICC\Drivers\ctype.h             [03-Jan-08 14:55  CRC=2D1F019F]
+    C:\Program Files (x86)\PICC\Drivers\math.h              [05-May-20 12:57  CRC=02232397]
+    C:\Program Files (x86)\PICC\Drivers\stdio.h             [31-Jul-07 14:24  CRC=4E4534F4]
+
+Source signature=3C304062
+Program memory checksum=0000
+Hex file CRC=D1FB
+
+Units:
+    D:\PIC proj\b;ink_css\main (main)
+
+Compiler Settings:
+    Processor:      PIC16F887
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   main.xsym
+    Errors:      main.err
+    Ext Symbols: main.esym
+    INHX8:       main.hex
+    Symbols:     main.sym
+    List:        main.lst
+    Debug/COFF:  main.cof
+    Project:     main.ccspjt
+    Call Tree:   main.tre
+    Statistics:  main.STA

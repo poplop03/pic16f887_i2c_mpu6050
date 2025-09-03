@@ -1,0 +1,80 @@
+ÀÄmain
+   ÀÄMAIN  0/441  Ram=50
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄ@cinit2  (Inline)  Ram=0
+      ÃÄmpu6050_init  0/30  Ram=0
+      ³  ÃÄmpu6050_write  0/57  Ram=2
+      ³  ³  ÃÄ@I2C_WRITE_129  0/74  Ram=1
+      ³  ³  ÃÄ@I2C_WRITE_129  0/74  Ram=1
+      ³  ³  ÀÄ@I2C_WRITE_129  0/74  Ram=1
+      ³  ÃÄ@delay_ms1  0/20  Ram=1
+      ³  ÃÄmpu6050_write  0/57  Ram=2
+      ³  ³  ÀÄ*
+      ³  ÃÄ@delay_ms1  0/20  Ram=1
+      ³  ÃÄmpu6050_write  0/57  Ram=2
+      ³  ³  ÀÄ*
+      ³  ÃÄ@delay_ms1  0/20  Ram=1
+      ³  ÀÄmpu6050_write  0/57  Ram=2
+      ³     ÀÄ*
+      ÃÄ@delay_ms1  0/20  Ram=1
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÃÄ@I2C_WRITE_129  0/74  Ram=1
+      ³  ÃÄ@I2C_WRITE_129  0/74  Ram=1
+      ³  ÃÄ@I2C_WRITE_129  0/74  Ram=1
+      ³  ÀÄ@I2C_READ_129  (Inline)  Ram=3
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄmpu6050_read  0/160  Ram=2
+      ³  ÀÄ*
+      ÃÄ@DIVS1616  0/64  Ram=6
+      ÃÄ@SITOF  0/39  Ram=2
+      ÃÄ@ADDFF  0/325  Ram=16
+      ÃÄ@SFTOI  0/33  Ram=4
+      ÃÄ@PSTRINGCN7_9600_62_63  0/88  Ram=5
+      ÃÄ@PRINTF_LD_9600_62_63  0/122  Ram=17
+      ÃÄ@PSTRINGCN7_9600_62_63  0/88  Ram=5
+      ÃÄ@PRINTF_LD_9600_62_63  0/122  Ram=17
+      ÃÄ@PSTRINGCN7_984  0/90  Ram=5
+      ³  ÃÄ@SPRINTF  0/15  Ram=1
+      ³  ÀÄ@SPRINTF  0/15  Ram=1
+      ÃÄ@PRINTF_LD_984  0/132  Ram=17
+      ³  ÀÄ@SPRINTF  0/15  Ram=1
+      ÃÄ@SPRINTF  0/15  Ram=1
+      ÃÄ@SPRINTF  0/15  Ram=1
+      ÃÄ@SPRINTF  0/15  Ram=1
+      ÃÄ@PSTRINGR_1  0/23  Ram=2
+      ÃÄ@PSTRINGCN7_9600_62_63  0/88  Ram=5
+      ÃÄ@PRINTF_LD_9600_62_63  0/122  Ram=17
+      ÃÄ@PSTRINGCN7_9600_62_63  0/88  Ram=5
+      ÃÄ@PRINTF_LD_9600_62_63  0/122  Ram=17
+      ÃÄ@PSTRINGCN7_984  0/90  Ram=5
+      ³  ÀÄ*
+      ÃÄ@PRINTF_LD_984  0/132  Ram=17
+      ³  ÀÄ*
+      ÃÄ@SPRINTF  0/15  Ram=1
+      ÃÄ@SPRINTF  0/15  Ram=1
+      ÃÄ@SPRINTF  0/15  Ram=1
+      ÃÄ@PSTRINGR_1  0/23  Ram=2
+      ÀÄ@delay_ms1  0/20  Ram=1
